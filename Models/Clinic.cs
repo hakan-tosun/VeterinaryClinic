@@ -15,7 +15,8 @@ namespace VeterinaryClinic.Models
         public string Address { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Telefon numarası zorunludur.")]
-        [Phone]
+        [RegularExpression(@"^0[0-9]{10}$",
+            ErrorMessage = "Telefon numarası 0 ile başlamalı ve 11 haneli olmalıdır.")]
         [StringLength(20)]
         public string PhoneNumber { get; set; } = string.Empty;
 

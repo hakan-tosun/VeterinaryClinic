@@ -4,11 +4,66 @@
 
 <div class="container mt-4">
     <h1>Admin Paneli</h1>
+    <p class="text-muted">Veteriner Kliniği Yönetim Sistemi</p>
     <hr />
 
-    <div class="alert alert-success">S
-        Yönetim paneline hoş geldiniz.
-    </div>
+    <div class="row g-4">
 
-    <p>Bu sayfaya yalnızca Admin rolüne sahip kullanıcılar erişebilir.</p>
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h4 class="card-title">Hizmet Yönetimi</h4>
+                    <p class="card-text">
+                        Hizmetleri, ücretleri ve süreleri yönetin.
+                    </p>
+                    <a asp-controller="Services"
+                       asp-action="Index"
+                       class="btn btn-primary">Yönet</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h4 class="card-title">Veteriner Yönetimi</h4>
+                    <p class="card-text">
+                        Veterinerleri ve uzmanlık alanlarını yönetin.
+                    </p>
+                    <a asp-controller="Veterinarians"
+                       asp-action="Index"
+                       class="btn btn-primary">Yönet</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h4 class="card-title">Klinik Yönetimi</h4>
+                    <p class="card-text">
+                        Klinik bilgilerini ve çalışma saatlerini yönetin.
+                    </p>
+                    <a asp-controller="Clinics"
+                       asp-action="Index"
+                       class="btn btn-primary">Yönet</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h4 class="card-title">Randevu Yönetimi</h4>
+                    <p class="card-text">
+                        Randevuları görüntüleyin ve yönetin.
+                    </p>
+                    <a asp-controller="Appointments"
+                       asp-action="Index"
+                       class="btn btn-primary">Yönet</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
 </div>

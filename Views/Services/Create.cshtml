@@ -1,0 +1,66 @@
+﻿@model VeterinaryClinic.Models.Service
+
+@{
+    ViewData["Title"] = "Yeni Hizmet Ekle";
+}
+
+<div class="container mt-4">
+    <h1>Yeni Hizmet Ekle</h1>
+    <hr />
+
+    <form asp-action="Create" method="post">
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label">
+                Hizmet Adı
+            </label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label">
+                Açıklama
+            </label>
+            <textarea asp-for="Description"
+                      class="form-control" rows="3"></textarea>
+            <span asp-validation-for="Description"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="DurationInMinutes" class="form-label">
+                Süre (Dakika)
+            </label>
+            <input asp-for="DurationInMinutes" class="form-control" />
+            <span asp-validation-for="DurationInMinutes"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Price" class="form-label">
+                Ücret (TL)
+            </label>
+            <input asp-for="Price" class="form-control" />
+            <span asp-validation-for="Price"
+                  class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            Kaydet
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Vazgeç
+        </a>
+
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

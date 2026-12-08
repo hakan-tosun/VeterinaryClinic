@@ -1,0 +1,46 @@
+﻿@model VeterinaryClinic.Models.Service
+
+@{
+    ViewData["Title"] = "Hizmet Sil";
+}
+
+<div class="container mt-4">
+
+    <h1>Hizmet Sil</h1>
+    <hr />
+
+    <div class="alert alert-warning">
+        Bu hizmeti silmek istediğinizden emin misiniz?
+    </div>
+
+    <dl class="row">
+
+        <dt class="col-sm-3">Hizmet Adı</dt>
+        <dd class="col-sm-9">@Model.Name</dd>
+
+        <dt class="col-sm-3">Açıklama</dt>
+        <dd class="col-sm-9">@Model.Description</dd>
+
+        <dt class="col-sm-3">Süre</dt>
+        <dd class="col-sm-9">@Model.DurationInMinutes dk</dd>
+
+        <dt class="col-sm-3">Ücret</dt>
+        <dd class="col-sm-9">@Model.Price.ToString("N2") TL</dd>
+
+    </dl>
+
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger"></div>
+
+        <button type="submit" class="btn btn-danger">
+            Sil
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Vazgeç
+        </a>
+
+    </form>
+</div>

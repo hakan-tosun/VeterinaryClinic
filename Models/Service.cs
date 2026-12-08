@@ -14,11 +14,11 @@ namespace VeterinaryClinic.Models
         [StringLength(500)]
         public string? Description { get; set; }
 
-        [Required]
+        [Required(ErrorMessage = "Süre bilgisi zorunludur.")]
         [Range(1, 1440, ErrorMessage = "Geçerli bir süre giriniz.")]
         public int DurationInMinutes { get; set; }
 
-        [Required]
+        [Required(ErrorMessage = "Ücret bilgisi zorunludur.")]
         [Range(0, 100000, ErrorMessage = "Geçerli bir ücret giriniz.")]
         [Column(TypeName = "decimal(10,2)")]
         public decimal Price { get; set; }

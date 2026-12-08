@@ -1,0 +1,112 @@
+﻿@model VeterinaryClinic.Models.Clinic
+
+@{
+    ViewData["Title"] = "Klinik Yönetimi";
+}
+
+<div class="container mt-4">
+    <h1>Klinik Yönetimi</h1>
+    <hr />
+
+    @if (Model == null)
+    {
+        <div class="alert alert-warning">
+            Klinik kaydı bulunamadı.
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm mb-4">
+            <div class="card-header">
+                <h4>Klinik Bilgileri</h4>
+            </div>
+
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-3">Klinik Adı</dt>
+                    <dd class="col-sm-9">@Model.Name</dd>
+
+                    <dt class="col-sm-3">Adres</dt>
+                    <dd class="col-sm-9">@Model.Address</dd>
+
+                    <dt class="col-sm-3">Telefon</dt>
+                    <dd class="col-sm-9">@Model.PhoneNumber</dd>
+
+                    <dt class="col-sm-3">E-posta</dt>
+                    <dd class="col-sm-9">@Model.Email</dd>
+                </dl>
+
+                <a asp-action="Edit"
+                   class="btn btn-warning">
+                    Klinik Bilgilerini Düzenle
+                </a>
+            </div>
+        </div>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-header">
+                <h4>Çalışma Saatleri</h4>
+            </div>
+
+            <div class="card-body">
+
+                @if (!Model.WorkingHours.Any())
+                {
+                    <div class="alert alert-info">
+                        Henüz çalışma saatleri belirlenmemiştir.
+                    </div>
+                }
+                else
+                {
+                    <table class="table table-bordered table-striped">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Gün</th>
+                                <th>Açılış</th>
+                                <th>Kapanış</th>
+                                <th>Durum</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var hour in Model.WorkingHours
+                                .OrderBy(h => ((int)h.DayOfWeek + 6) % 7))
+                            {
+                                <tr>
+                                    <td>
+                                        @(System.Globalization.CultureInfo
+                                            .GetCultureInfo("tr-TR")
+                                            .DateTimeFormat
+                                            .GetDayName(hour.DayOfWeek))
+                                    </td>
+                                    <td>
+                                        @(hour.IsClosed ? "-" :
+                                            hour.OpeningTime.ToString("HH:mm"))
+                                    </td>
+                                    <td>
+                                        @(hour.IsClosed ? "-" :
+                                            hour.ClosingTime.ToString("HH:mm"))
+                                    </td>
+                                    <td>
+                                        @(hour.IsClosed ? "Kapalı" : "Açık")
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+
+                <a asp-action="WorkingHours"
+                   class="btn btn-primary">
+                    Çalışma Saatlerini Düzenle
+                </a>
+
+            </div>
+        </div>
+    }
+
+    <a asp-controller="Admin" asp-action="Index"
+       class="btn btn-secondary">
+        Admin Paneline Dön
+    </a>
+</div>

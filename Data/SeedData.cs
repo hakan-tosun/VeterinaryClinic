@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using VeterinaryClinic.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace VeterinaryClinic.Data
 {
@@ -7,6 +8,50 @@ namespace VeterinaryClinic.Data
     {
         public static async Task InitializeAsync(IServiceProvider serviceProvider)
         {
+            var context = serviceProvider.GetRequiredService<ApplicationDbContext>();
+
+            // Başlangıç klinik kaydının oluşturulması
+            if (!await context.Clinics.AnyAsync())
+            {
+                var clinic = new Clinic
+                {
+                    Name = "Veteriner Kliniği",
+                    Address = "Sakarya",
+                    PhoneNumber = "02640000000",
+                    Email = "klinik@example.com"
+                };
+
+                context.Clinics.Add(clinic);
+                await context.SaveChangesAsync();
+            }
+
+            // Kliniğin başlangıç çalışma saatlerinin oluşturulması
+            var existingClinic = await context.Clinics.FirstAsync();
+
+            var existingDays = await context.ClinicWorkingHours
+                .Where(h => h.ClinicId == existingClinic.Id)
+                .Select(h => h.DayOfWeek)
+                .ToListAsync();
+
+            foreach (DayOfWeek day in Enum.GetValues<DayOfWeek>())
+            {
+                if (!existingDays.Contains(day))
+                {
+                    var workingHour = new ClinicWorkingHour
+                    {
+                        ClinicId = existingClinic.Id,
+                        DayOfWeek = day,
+                        OpeningTime = new TimeOnly(9, 0),
+                        ClosingTime = new TimeOnly(18, 0),
+                        IsClosed = day == DayOfWeek.Sunday
+                    };
+
+                    context.ClinicWorkingHours.Add(workingHour);
+                }
+            }
+
+            await context.SaveChangesAsync();
+
             var roleManager = serviceProvider
                 .GetRequiredService<RoleManager<IdentityRole>>();
 
