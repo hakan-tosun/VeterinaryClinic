@@ -1,0 +1,79 @@
+﻿@model VeterinaryClinic.ViewModels.VeterinarianCreateViewModel
+
+@{
+    ViewData["Title"] = "Veteriner Olarak Ata";
+}
+
+<div class="container mt-4">
+
+    <h1>Veteriner Olarak Ata</h1>
+    <hr />
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h5>Kullanıcı Bilgileri</h5>
+
+            <p><strong>Ad Soyad:</strong> @ViewBag.FullName</p>
+            <p class="mb-0">
+                <strong>E-posta:</strong> @ViewBag.Email
+            </p>
+        </div>
+    </div>
+
+    <form asp-action="Create" method="post">
+
+        <input type="hidden" asp-for="UserId" />
+
+        <div asp-validation-summary="All"
+             class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="PhoneNumber" class="form-label">
+                Telefon Numarası
+            </label>
+            <input asp-for="PhoneNumber"
+                   class="form-control"
+                   placeholder="05XXXXXXXXX" />
+
+            <span asp-validation-for="PhoneNumber"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Biography" class="form-label">
+                Biyografi
+            </label>
+
+            <textarea asp-for="Biography"
+                      class="form-control"
+                      rows="4"></textarea>
+
+            <span asp-validation-for="Biography"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="form-check mb-3">
+            <input asp-for="IsActive"
+                   class="form-check-input border-secondary" />
+
+            <label asp-for="IsActive" class="form-check-label">
+                Aktif Veteriner
+            </label>
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            Veteriner Olarak Ata
+        </button>
+
+        <a asp-controller="Users"
+           asp-action="Index"
+           class="btn btn-secondary">
+            Vazgeç
+        </a>
+
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

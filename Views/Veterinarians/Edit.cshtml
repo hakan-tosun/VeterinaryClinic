@@ -1,0 +1,242 @@
+﻿@model VeterinaryClinic.ViewModels.VeterinarianEditViewModel
+
+@{
+    ViewData["Title"] = "Veteriner Bilgilerini Düzenle";
+}
+
+<div class="container mt-4">
+
+    <h1>Veteriner Bilgilerini Düzenle</h1>
+    <hr />
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h5>Kullanıcı Bilgileri</h5>
+
+            <p><strong>Ad Soyad:</strong> @ViewBag.FullName</p>
+
+            <p class="mb-0">
+                <strong>E-posta:</strong> @ViewBag.Email
+            </p>
+        </div>
+    </div>
+
+    <form asp-action="Edit"
+          asp-route-id="@Model.Id"
+          method="post">
+
+        <input type="hidden" asp-for="Id" />
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger"></div>
+
+        <h4>Genel Bilgiler</h4>
+
+        <div class="mb-3">
+            <label asp-for="PhoneNumber" class="form-label">
+                Telefon Numarası
+            </label>
+
+            <input asp-for="PhoneNumber"
+                   class="form-control" />
+
+            <span asp-validation-for="PhoneNumber"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Biography" class="form-label">
+                Biyografi
+            </label>
+
+            <textarea asp-for="Biography"
+                      class="form-control"
+                      rows="4"></textarea>
+
+            <span asp-validation-for="Biography"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="form-check mb-3">
+            <input asp-for="IsActive"
+                   class="form-check-input border-secondary" />
+
+            <label asp-for="IsActive" class="form-check-label">
+                Aktif Veteriner
+            </label>
+        </div>
+
+        <hr />
+
+        <h4>Uzmanlık Alanları</h4>
+
+        @if (!Model.AllSpecialties.Any())
+        {
+            <div class="alert alert-info">
+                Henüz uzmanlık alanı tanımlanmamıştır.
+            </div>
+        }
+        else
+        {
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+
+                    @foreach (var specialty in Model.AllSpecialties)
+                    {
+                        <div class="form-check mb-3">
+
+                            <input type="checkbox"
+                                   name="SelectedSpecialtyIds"
+                                   value="@specialty.Id"
+                                   id="specialty-@specialty.Id"
+                                   checked="@Model.SelectedSpecialtyIds.Contains(specialty.Id)"
+                                   class="form-check-input border-secondary"
+                                   style="width: 22px; height: 22px; cursor: pointer;" />
+
+                            <label class="form-check-label ms-2"
+                                   for="specialty-@specialty.Id">
+
+                                <strong>@specialty.Name</strong>
+
+                                <span class="text-muted">
+                                    - @specialty.Description
+                                </span>
+
+                            </label>
+                        </div>
+                    }
+
+                </div>
+            </div>
+        }
+
+        <hr />
+
+        <h4>Verebildiği Hizmetler</h4>
+
+        @if (!Model.AllServices.Any())
+        {
+            <div class="alert alert-info">
+                Henüz hizmet tanımlanmamıştır.
+            </div>
+        }
+        else
+        {
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+
+                    @foreach (var service in Model.AllServices)
+                    {
+                        <div class="form-check mb-3">
+
+                            <input type="checkbox"
+                                   name="SelectedServiceIds"
+                                   value="@service.Id"
+                                   id="service-@service.Id"
+                                   checked="@Model.SelectedServiceIds.Contains(service.Id)"
+                                   class="form-check-input border-secondary"
+                                   style="width: 22px; height: 22px; cursor: pointer;" />
+
+                            <label class="form-check-label ms-2"
+                                   for="service-@service.Id">
+
+                                <strong>@service.Name</strong>
+
+                                <span class="text-muted">
+                                    - @service.DurationInMinutes dakika
+                                    - @service.Price.ToString("N2") TL
+                                </span>
+
+                            </label>
+                        </div>
+                    }
+
+                </div>
+            </div>
+        }
+
+        <hr />
+
+        <h4>Müsaitlik Saatleri</h4>
+
+        <div class="alert alert-info">
+            Müsaitlik saatleri veteriner tarafından belirlenmektedir.
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>Gün</th>
+                        <th>Klinik Saatleri</th>
+                        <th>Başlangıç</th>
+                        <th>Bitiş</th>
+                        <th>Durum</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var availability in Model.Availabilities)
+                    {
+                        <tr>
+                            <td>
+                                @(System.Globalization.CultureInfo
+                                    .GetCultureInfo("tr-TR")
+                                    .DateTimeFormat
+                                    .GetDayName(availability.DayOfWeek))
+                            </td>
+
+                            <td>
+                                @(availability.IsClinicClosed
+                                    ? "Kapalı"
+                                    : $"{availability.ClinicOpeningTime:HH:mm} - {availability.ClinicClosingTime:HH:mm}")
+                            </td>
+
+                            <td>
+                                @(availability.IsAvailable
+                                    ? availability.StartTime.ToString("HH:mm")
+                                    : "-")
+                            </td>
+
+                            <td>
+                                @(availability.IsAvailable
+                                    ? availability.EndTime.ToString("HH:mm")
+                                    : "-")
+                            </td>
+
+                            <td>
+                                @if (availability.IsAvailable)
+                                {
+                                    <span class="badge bg-success">
+                                        Müsait
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">
+                                        Müsait Değil
+                                    </span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+
+        <button type="submit" class="btn btn-warning">
+            Güncelle
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Vazgeç
+        </a>
+
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

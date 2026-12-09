@@ -1,0 +1,66 @@
+﻿@model IEnumerable<VeterinaryClinic.Models.Specialty>
+
+@{
+    ViewData["Title"] = "Uzmanlık Alanları";
+}
+
+<div class="container mt-4">
+
+    <h1>Uzmanlık Alanları</h1>
+    <hr />
+
+    <a asp-action="Create" class="btn btn-success mb-3">
+        Yeni Uzmanlık Alanı Ekle
+    </a>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            Henüz uzmanlık alanı bulunmamaktadır.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Uzmanlık Alanı</th>
+                        <th>Açıklama</th>
+                        <th>İşlemler</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var specialty in Model)
+                    {
+                        <tr>
+                            <td>@specialty.Name</td>
+                            <td>@(specialty.Description ?? "-")</td>
+                            <td>
+                                <a asp-action="Edit"
+                                   asp-route-id="@specialty.Id"
+                                   class="btn btn-warning btn-sm">
+                                    Düzenle
+                                </a>
+
+                                <a asp-action="Delete"
+                                   asp-route-id="@specialty.Id"
+                                   class="btn btn-danger btn-sm">
+                                    Sil
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+    <a asp-controller="Veterinarians"
+       asp-action="Index"
+       class="btn btn-secondary">
+        Veteriner Yönetimine Dön
+    </a>
+
+</div>

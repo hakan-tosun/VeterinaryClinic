@@ -1,0 +1,102 @@
+﻿@model IEnumerable<VeterinaryClinic.Models.Veterinarian>
+
+@{
+    ViewData["Title"] = "Veteriner Yönetimi";
+}
+
+<div class="container mt-4">
+
+    <h1>Veteriner Yönetimi</h1>
+    <hr />
+
+    <a asp-controller="Users"
+       asp-action="Index"
+       class="btn btn-success mb-3">
+        Yeni Veteriner Ata
+    </a>
+
+    <a asp-controller="Specialties"
+       asp-action="Index"
+       class="btn btn-primary mb-3">
+        Uzmanlık Alanlarını Yönet
+    </a>
+
+    
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            Henüz kayıtlı veteriner bulunmamaktadır.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Ad Soyad</th>
+                        <th>E-posta</th>
+                        <th>Telefon</th>
+                        <th>Durum</th>
+                        <th>İşlemler</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var veterinarian in Model)
+                    {
+                        <tr>
+                            <td>
+                                @veterinarian.FirstName @veterinarian.LastName
+                            </td>
+
+                            <td>@veterinarian.User.Email</td>
+
+                            <td>
+                                @(veterinarian.PhoneNumber ?? "-")
+                            </td>
+
+                            <td>
+                                @if (veterinarian.IsActive)
+                                {
+                                    <span class="badge bg-success">
+                                        Aktif
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">
+                                        Pasif
+                                    </span>
+                                }
+                            </td>
+
+                            <td>
+                                <a asp-action="Edit"
+                                   asp-route-id="@veterinarian.Id"
+                                   class="btn btn-warning btn-sm">
+                                    Düzenle
+                                </a>
+
+                                <a asp-action="Delete"
+                                   asp-route-id="@veterinarian.Id"
+                                   class="btn btn-danger btn-sm">
+                                    Sil
+                                </a>
+
+
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+    <a asp-controller="Admin" asp-action="Index"
+       class="btn btn-secondary">
+        Admin Paneline Dön
+    </a>
+
+</div>

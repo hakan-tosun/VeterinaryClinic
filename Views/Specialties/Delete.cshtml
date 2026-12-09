@@ -1,0 +1,49 @@
+﻿@model VeterinaryClinic.Models.Specialty
+
+@{
+    ViewData["Title"] = "Uzmanlık Alanını Sil";
+}
+
+<div class="container mt-4">
+
+    <h1>Uzmanlık Alanını Sil</h1>
+    <hr />
+
+    <div asp-validation-summary="ModelOnly"
+         class="text-danger"></div>
+
+    <div class="alert alert-warning">
+        Bu uzmanlık alanını silmek istediğinizden emin misiniz?
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+
+            <dl class="row">
+                <dt class="col-sm-3">Uzmanlık Alanı</dt>
+                <dd class="col-sm-9">@Model.Name</dd>
+
+                <dt class="col-sm-3">Açıklama</dt>
+                <dd class="col-sm-9">
+                    @(Model.Description ?? "-")
+                </dd>
+            </dl>
+
+        </div>
+    </div>
+
+    <form asp-action="Delete" method="post">
+
+        <input type="hidden" asp-for="Id" />
+
+        <button type="submit" class="btn btn-danger">
+            Sil
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Vazgeç
+        </a>
+
+    </form>
+
+</div>

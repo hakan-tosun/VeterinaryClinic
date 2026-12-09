@@ -1,0 +1,66 @@
+﻿@model VeterinaryClinic.Models.Veterinarian
+
+@{
+    ViewData["Title"] = "Veteriner Sil";
+}
+
+<div class="container mt-4">
+
+    <h1>Veteriner Sil</h1>
+    <hr />
+
+    <div asp-validation-summary="ModelOnly"
+         class="text-danger"></div>
+
+    <div class="alert alert-warning">
+        Bu veterineri silmek istediğinizden emin misiniz?
+        Kullanıcı hesabı silinmeyecek ve kullanıcı normal
+        üye olarak devam edecektir.
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+
+            <dl class="row">
+                <dt class="col-sm-3">Ad Soyad</dt>
+                <dd class="col-sm-9">
+                    @Model.FirstName @Model.LastName
+                </dd>
+
+                <dt class="col-sm-3">E-posta</dt>
+                <dd class="col-sm-9">@Model.User.Email</dd>
+
+                <dt class="col-sm-3">Telefon</dt>
+                <dd class="col-sm-9">
+                    @(Model.PhoneNumber ?? "-")
+                </dd>
+
+                <dt class="col-sm-3">Biyografi</dt>
+                <dd class="col-sm-9">
+                    @(Model.Biography ?? "-")
+                </dd>
+
+                <dt class="col-sm-3">Durum</dt>
+                <dd class="col-sm-9">
+                    @(Model.IsActive ? "Aktif" : "Pasif")
+                </dd>
+            </dl>
+
+        </div>
+    </div>
+
+    <form asp-action="Delete" method="post">
+
+        <input type="hidden" asp-for="Id" />
+
+        <button type="submit" class="btn btn-danger">
+            Veterineri Sil
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Vazgeç
+        </a>
+
+    </form>
+
+</div>
