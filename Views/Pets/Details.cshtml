@@ -1,0 +1,54 @@
+﻿@model VeterinaryClinic.Models.Pet
+
+@{
+    ViewData["Title"] = "Evcil Hayvan Detayları";
+}
+
+<div class="container mt-4">
+
+    <h1>@Model.Name</h1>
+    <hr />
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header">
+            <h4>Genel Bilgiler</h4>
+        </div>
+
+        <div class="card-body">
+            <dl class="row">
+
+                <dt class="col-sm-3">Hayvan Adı</dt>
+                <dd class="col-sm-9">@Model.Name</dd>
+
+                <dt class="col-sm-3">Tür</dt>
+                <dd class="col-sm-9">@Model.Species</dd>
+
+                <dt class="col-sm-3">Irk</dt>
+                <dd class="col-sm-9">@Model.Breed</dd>
+
+                <dt class="col-sm-3">Doğum Tarihi</dt>
+                <dd class="col-sm-9">
+                    @Model.BirthDate.ToString("dd.MM.yyyy")
+                </dd>
+
+                <dt class="col-sm-3">Kilo</dt>
+                <dd class="col-sm-9">
+                    @Model.Weight.ToString("0.##") kg
+                </dd>
+
+            </dl>
+        </div>
+    </div>
+
+    <a asp-action="Edit"
+       asp-route-id="@Model.Id"
+       class="btn btn-warning">
+        Bilgileri Düzenle
+    </a>
+
+    <a asp-action="Index"
+       class="btn btn-secondary">
+        Evcil Hayvanlarıma Dön
+    </a>
+
+</div>
