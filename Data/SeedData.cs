@@ -98,8 +98,8 @@ namespace VeterinaryClinic.Data
                 {
                     UserName = adminEmail,
                     Email = adminEmail,
-                    FirstName = "Sistem",
-                    LastName = "Yöneticisi",
+                    FirstName = "Hakan",
+                    LastName = "Tosun",
                     EmailConfirmed = true
                 };
 

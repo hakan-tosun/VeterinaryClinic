@@ -1,0 +1,113 @@
+﻿@model VeterinaryClinic.ViewModels.AppointmentEditViewModel
+
+@{
+    ViewData["Title"] = "Randevu Düzenle";
+}
+
+<div class="container mt-4">
+
+    <h1>Randevu Düzenle</h1>
+    <hr />
+
+    <div class="row">
+        <div class="col-md-6">
+
+            <form asp-action="Edit"
+                  asp-route-id="@Model.Id"
+                  method="post">
+
+                <input type="hidden" asp-for="Id" />
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger"></div>
+
+                <div class="mb-3">
+                    <label asp-for="PetId"
+                           class="form-label">Evcil Hayvan</label>
+
+                    <select asp-for="PetId"
+                            asp-items="Model.Pets"
+                            class="form-select">
+                        <option value="">Evcil hayvan seçiniz</option>
+                    </select>
+
+                    <span asp-validation-for="PetId"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="ServiceId"
+                           class="form-label">Hizmet</label>
+
+                    <select asp-for="ServiceId"
+                            asp-items="Model.Services"
+                            class="form-select">
+                        <option value="">Hizmet seçiniz</option>
+                    </select>
+
+                    <span asp-validation-for="ServiceId"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="VeterinarianId"
+                           class="form-label">Veteriner</label>
+
+                    <select asp-for="VeterinarianId"
+                            asp-items="Model.Veterinarians"
+                            class="form-select">
+                        <option value="">Veteriner seçiniz</option>
+                    </select>
+
+                    <span asp-validation-for="VeterinarianId"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Date"
+                           class="form-label">Randevu Tarihi</label>
+
+                    <input asp-for="Date"
+                           asp-format="{0:yyyy-MM-dd}"
+                           type="date"
+                           min="@DateTime.Today.ToString("yyyy-MM-dd")"
+                           data-msg-min="Geçmiş bir tarih seçilemez."
+                           class="form-control" />
+
+                    <span asp-validation-for="Date"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Time"
+                           class="form-label">Randevu Saati</label>
+
+                    <input asp-for="Time"
+                           asp-format="{0:HH:mm}"
+                           type="time"
+                           class="form-control" />
+
+                    <span asp-validation-for="Time"
+                          class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Değişiklikleri Kaydet
+                </button>
+
+                <a asp-action="Index" class="btn btn-secondary">
+                    Geri Dön
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script src="~/js/appointment-form.js"
+            asp-append-version="true"></script>
+}

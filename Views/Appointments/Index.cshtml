@@ -1,0 +1,127 @@
+﻿@model IEnumerable<VeterinaryClinic.Models.Appointment>
+@using VeterinaryClinic.Models
+
+@{
+    ViewData["Title"] = "Randevularım";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1>Randevularım</h1>
+
+        <a asp-action="Create" class="btn btn-primary">
+            Yeni Randevu Al
+        </a>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            Henüz kayıtlı randevunuz bulunmamaktadır.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Evcil Hayvan</th>
+                        <th>Hizmet</th>
+                        <th>Veteriner</th>
+                        <th>Tarih ve Saat</th>
+                        <th>Süre</th>
+                        <th>Ücret</th>
+                        <th>Durum</th>
+                        <th>İşlemler</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var appointment in Model)
+                    {
+                        <tr>
+                            <td>@appointment.Pet.Name</td>
+                            <td>@appointment.Service.Name</td>
+                            <td>
+                                @appointment.Veterinarian.FirstName
+                                @appointment.Veterinarian.LastName
+                            </td>
+
+                            <td>
+                                @appointment.AppointmentDate.ToString("dd.MM.yyyy HH:mm")
+                            </td>
+
+                            <td>@appointment.DurationInMinutes dk.</td>
+
+                            <td>@appointment.Price.ToString("N2") ₺</td>
+
+                            <td>
+                                @switch (appointment.Status)
+                                {
+                                    case AppointmentStatus.Pending:
+                                        <span class="badge bg-warning text-dark">Bekliyor</span>
+                                        break;
+
+                                    case AppointmentStatus.Approved:
+                                        <span class="badge bg-success">Onaylandı</span>
+                                        break;
+
+                                    case AppointmentStatus.Rejected:
+                                        <span class="badge bg-danger">Reddedildi</span>
+                                        break;
+
+                                    case AppointmentStatus.Completed:
+                                        <span class="badge bg-primary">Tamamlandı</span>
+                                        break;
+
+                                    case AppointmentStatus.Cancelled:
+                                        <span class="badge bg-secondary">İptal Edildi</span>
+                                        break;
+                                }
+                            </td>
+
+                            <td>
+                                @if (appointment.AppointmentDate >= DateTime.Now.AddHours(1) &&
+                                     (appointment.Status == AppointmentStatus.Pending ||
+                                      appointment.Status == AppointmentStatus.Approved))
+                                {
+                                    <div class="d-flex gap-2">
+
+                                        @if (appointment.Status == AppointmentStatus.Pending)
+                                        {
+                                            <a asp-action="Edit"
+                                               asp-route-id="@appointment.Id"
+                                               class="btn btn-warning btn-sm">
+                                                Düzenle
+                                            </a>
+                                        }
+
+                                        <a asp-action="Cancel"
+                                           asp-route-id="@appointment.Id"
+                                           class="btn btn-danger btn-sm">
+                                            İptal Et
+                                        </a>
+
+                                    </div>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">-</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

@@ -1,0 +1,323 @@
+﻿using Microsoft.EntityFrameworkCore;
+using VeterinaryClinic.Data;
+using VeterinaryClinic.Models;
+using System.Data;
+
+namespace VeterinaryClinic.Services
+{
+    public class AppointmentService
+    {
+        private readonly ApplicationDbContext _context;
+
+        public AppointmentService(ApplicationDbContext context)
+        {
+            _context = context;
+        }
+
+        public async Task<List<Appointment>> GetUserAppointmentsAsync(string userId)
+        {
+            return await _context.Appointments
+                .Include(a => a.Pet)
+                .Include(a => a.Service)
+                .Include(a => a.Veterinarian)
+                .Where(a => a.Pet.OwnerId == userId)
+                .OrderByDescending(a => a.AppointmentDate)
+                .ToListAsync();
+        }
+
+        public async Task<List<Pet>> GetUserPetsAsync(string userId)
+        {
+            return await _context.Pets
+                .Where(p => p.OwnerId == userId)
+                .OrderBy(p => p.Name)
+                .ToListAsync();
+        }
+
+        public async Task<List<Service>> GetServicesAsync()
+        {
+            return await _context.Services
+                .OrderBy(s => s.Name)
+                .ToListAsync();
+        }
+
+        public async Task<List<Veterinarian>> GetAvailableVeterinariansAsync(int serviceId)
+        {
+            return await _context.Veterinarians
+                .Where(v => v.IsActive &&
+                    v.VeterinarianServices.Any(vs => vs.ServiceId == serviceId))
+                .OrderBy(v => v.FirstName)
+                .ThenBy(v => v.LastName)
+                .ToListAsync();
+        }
+
+        public async Task<string?> ValidateAppointmentAsync(
+            string userId,
+            int petId,
+            int serviceId,
+            int veterinarianId,
+            DateTime appointmentDate,
+            int? excludedAppointmentId = null)
+        {
+            // Evcil hayvan sahipliği kontrolü
+            var petExists = await _context.Pets
+                .AnyAsync(p => p.Id == petId && p.OwnerId == userId);
+
+            if (!petExists)
+            {
+                return "Geçersiz evcil hayvan seçimi.";
+            }
+
+            // Hizmet kontrolü
+            var service = await _context.Services.FindAsync(serviceId);
+
+            if (service == null)
+            {
+                return "Seçilen hizmet bulunamadı.";
+            }
+
+            // Veteriner kontrolü
+            var veterinarian = await _context.Veterinarians
+                .Include(v => v.VeterinarianServices)
+                .Include(v => v.Availabilities)
+                .FirstOrDefaultAsync(v => v.Id == veterinarianId);
+
+            if (veterinarian == null || !veterinarian.IsActive)
+            {
+                return "Seçilen veteriner aktif değil veya bulunamadı.";
+            }
+
+            if (!veterinarian.VeterinarianServices
+                .Any(vs => vs.ServiceId == serviceId))
+            {
+                return "Seçilen veteriner bu hizmeti sunmamaktadır.";
+            }
+
+            // Geçmiş tarih ve saat kontrolü
+            if (appointmentDate <= DateTime.Now)
+            {
+                return "Geçmiş bir tarih veya saate randevu alınamaz.";
+            }
+
+            // Randevunun başlangıç ve bitiş zamanı
+            var appointmentEnd = appointmentDate
+                .AddMinutes(service.DurationInMinutes);
+
+            var day = appointmentDate.DayOfWeek;
+
+            if (appointmentEnd.Date != appointmentDate.Date)
+            {
+                return "Randevu aynı gün içerisinde tamamlanmalıdır.";
+            }
+
+            var startTime = TimeOnly.FromDateTime(appointmentDate);
+            var endTime = TimeOnly.FromDateTime(appointmentEnd);
+
+            // Klinik çalışma saatleri kontrolü
+            var workingHour = await _context.ClinicWorkingHours
+                .FirstOrDefaultAsync(h =>
+                    h.ClinicId == veterinarian.ClinicId &&
+                    h.DayOfWeek == day);
+
+            if (workingHour == null || workingHour.IsClosed)
+            {
+                return "Klinik seçilen gün kapalıdır.";
+            }
+
+            if (startTime < workingHour.OpeningTime ||
+                endTime > workingHour.ClosingTime)
+            {
+                return "Randevu klinik çalışma saatleri dışında kalmaktadır.";
+            }
+
+            // Veteriner müsaitliği kontrolü
+            var isAvailable = veterinarian.Availabilities.Any(a =>
+                a.DayOfWeek == day &&
+                startTime >= a.StartTime &&
+                endTime <= a.EndTime);
+
+            if (!isAvailable)
+            {
+                return "Veteriner seçilen tarih ve saatte müsait değildir.";
+            }
+
+            // Randevu çakışması kontrolü
+            var hasConflict = await _context.Appointments.AnyAsync(a =>
+                (a.VeterinarianId == veterinarianId || a.PetId == petId) &&
+                (a.Status == AppointmentStatus.Pending ||
+                 a.Status == AppointmentStatus.Approved) &&
+                a.Id != excludedAppointmentId &&
+                a.AppointmentDate < appointmentEnd &&
+                a.AppointmentDate.AddMinutes(a.DurationInMinutes) > appointmentDate);
+
+            if (hasConflict)
+            {
+                return "Seçilen saat aralığında çakışan bir randevu bulunmaktadır.";
+            }
+
+            return null;
+        }
+
+        public async Task<string?> CreateAppointmentAsync(
+            string userId,
+            int petId,
+            int serviceId,
+            int veterinarianId,
+            DateTime appointmentDate)
+        {
+            await using var transaction = await _context.Database
+                .BeginTransactionAsync(IsolationLevel.Serializable);
+
+            var error = await ValidateAppointmentAsync(
+                userId,
+                petId,
+                serviceId,
+                veterinarianId,
+                appointmentDate);
+
+            if (error != null)
+            {
+                return error;
+            }
+
+            var service = await _context.Services.FindAsync(serviceId);
+
+            if (service == null)
+            {
+                return "Seçilen hizmet bulunamadı.";
+            }
+
+            var appointment = new Appointment
+            {
+                PetId = petId,
+                ServiceId = serviceId,
+                VeterinarianId = veterinarianId,
+                AppointmentDate = appointmentDate,
+                DurationInMinutes = service.DurationInMinutes,
+                Price = service.Price,
+                Status = AppointmentStatus.Pending,
+                CreatedAt = DateTime.UtcNow
+            };
+
+            _context.Appointments.Add(appointment);
+
+            await _context.SaveChangesAsync();
+            await transaction.CommitAsync();
+
+            return null;
+        }
+
+        public async Task<Appointment?> GetUserAppointmentAsync(int id, string userId)
+        {
+            return await _context.Appointments
+                .Include(a => a.Pet)
+                .Include(a => a.Service)
+                .Include(a => a.Veterinarian)
+                .FirstOrDefaultAsync(a =>
+                    a.Id == id && a.Pet.OwnerId == userId);
+        }
+
+        public async Task<string?> UpdateAppointmentAsync(
+            int id,
+            string userId,
+            int petId,
+            int serviceId,
+            int veterinarianId,
+            DateTime appointmentDate)
+        {
+            await using var transaction = await _context.Database
+                .BeginTransactionAsync(IsolationLevel.Serializable);
+
+            var appointment = await GetUserAppointmentAsync(id, userId);
+
+            if (appointment == null)
+            {
+                return "Randevu bulunamadı.";
+            }
+
+            if (appointment.Status != AppointmentStatus.Pending)
+            {
+                return "Yalnızca bekleyen randevular düzenlenebilir.";
+            }
+
+            if (appointment.AppointmentDate < DateTime.Now.AddHours(1))
+            {
+                return "Randevular en geç başlangıç saatinden 1 saat önce düzenlenebilir.";
+            }
+
+            var error = await ValidateAppointmentAsync(
+                userId,
+                petId,
+                serviceId,
+                veterinarianId,
+                appointmentDate,
+                id);
+
+            if (error != null)
+            {
+                return error;
+            }
+
+            var service = await _context.Services.FindAsync(serviceId);
+
+            if (service == null)
+            {
+                return "Seçilen hizmet bulunamadı.";
+            }
+
+            appointment.PetId = petId;
+            appointment.ServiceId = serviceId;
+            appointment.VeterinarianId = veterinarianId;
+            appointment.AppointmentDate = appointmentDate;
+            appointment.DurationInMinutes = service.DurationInMinutes;
+            appointment.Price = service.Price;
+
+            await _context.SaveChangesAsync();
+            await transaction.CommitAsync();
+
+            return null;
+        }
+
+        public async Task<string?> CancelAppointmentAsync(int id, string userId)
+        {
+            await using var transaction = await _context.Database
+                .BeginTransactionAsync(IsolationLevel.Serializable);
+
+            var appointment = await GetUserAppointmentAsync(id, userId);
+
+            if (appointment == null)
+            {
+                return "Randevu bulunamadı.";
+            }
+
+            if (appointment.Status != AppointmentStatus.Pending &&
+                appointment.Status != AppointmentStatus.Approved)
+            {
+                return "Bu randevu iptal edilemez.";
+            }
+
+            if (appointment.AppointmentDate < DateTime.Now.AddHours(1))
+            {
+                return "Randevular en geç başlangıç saatinden 1 saat önce iptal edilebilir.";
+            }
+
+            _context.Appointments.Remove(appointment);
+
+            await _context.SaveChangesAsync();
+            await transaction.CommitAsync();
+
+            return null;
+        }
+
+        public async Task<List<Appointment>> GetAllAppointmentsAsync()
+        {
+            return await _context.Appointments
+                .Include(a => a.Pet)
+                .ThenInclude(p => p.Owner)
+                .Include(a => a.Service)
+                .Include(a => a.Veterinarian)
+                .OrderByDescending(a => a.AppointmentDate)
+                .ToListAsync();
+        }
+
+    }
+}

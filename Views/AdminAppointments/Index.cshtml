@@ -1,0 +1,115 @@
+﻿@model IEnumerable<VeterinaryClinic.Models.Appointment>
+@using VeterinaryClinic.Models
+
+@{
+    ViewData["Title"] = "Randevu Yönetimi";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1>Randevu Yönetimi</h1>
+
+        <a asp-controller="Admin"
+           asp-action="Index"
+           class="btn btn-secondary">
+            Admin Paneline Dön
+        </a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            Henüz kayıtlı randevu bulunmamaktadır.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle">
+
+                <thead class="table-light">
+                    <tr>
+                        <th>Hayvan Sahibi</th>
+                        <th>Evcil Hayvan</th>
+                        <th>Hizmet</th>
+                        <th>Veteriner</th>
+                        <th>Tarih ve Saat</th>
+                        <th>Süre</th>
+                        <th>Ücret</th>
+                        <th>Durum</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var appointment in Model)
+                    {
+                        <tr>
+                            <td>
+                                @appointment.Pet.Owner.FirstName
+                                @appointment.Pet.Owner.LastName
+                            </td>
+
+                            <td>@appointment.Pet.Name</td>
+
+                            <td>@appointment.Service.Name</td>
+
+                            <td>
+                                @appointment.Veterinarian.FirstName
+                                @appointment.Veterinarian.LastName
+                            </td>
+
+                            <td>
+                                @appointment.AppointmentDate.ToString("dd.MM.yyyy HH:mm")
+                            </td>
+
+                            <td>
+                                @appointment.DurationInMinutes dk.
+                            </td>
+
+                            <td>
+                                @appointment.Price.ToString("N2") ₺
+                            </td>
+
+                            <td>
+                                @switch (appointment.Status)
+                                {
+                                    case AppointmentStatus.Pending:
+                                        <span class="badge bg-warning text-dark">
+                                            Bekliyor
+                                        </span>
+                                        break;
+
+                                    case AppointmentStatus.Approved:
+                                        <span class="badge bg-success">
+                                            Onaylandı
+                                        </span>
+                                        break;
+
+                                    case AppointmentStatus.Rejected:
+                                        <span class="badge bg-danger">
+                                            Reddedildi
+                                        </span>
+                                        break;
+
+                                    case AppointmentStatus.Completed:
+                                        <span class="badge bg-primary">
+                                            Tamamlandı
+                                        </span>
+                                        break;
+
+                                    case AppointmentStatus.Cancelled:
+                                        <span class="badge bg-secondary">
+                                            İptal Edildi
+                                        </span>
+                                        break;
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+    }
+</div>
