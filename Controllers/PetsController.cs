@@ -264,8 +264,15 @@ namespace VeterinaryClinic.Controllers
             }
 
             var pet = await _context.Pets
-                .FirstOrDefaultAsync(p => p.Id == id &&
-                                          p.OwnerId == userId);
+                .Include(p => p.Vaccinations)
+                .Include(p => p.Appointments
+                    .Where(a => a.Status == AppointmentStatus.Completed))
+                    .ThenInclude(a => a.Veterinarian)
+                .Include(p => p.Appointments
+                    .Where(a => a.Status == AppointmentStatus.Completed))
+                    .ThenInclude(a => a.Service)
+                .FirstOrDefaultAsync(p =>
+                    p.Id == id && p.OwnerId == userId);
 
             if (pet == null)
             {

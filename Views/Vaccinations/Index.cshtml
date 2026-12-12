@@ -1,0 +1,143 @@
+﻿@model VeterinaryClinic.Models.Pet
+
+@{
+    ViewData["Title"] = "Aşı Kayıtları";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+
+        <h1>@Model.Name - Aşı Kayıtları</h1>
+
+        <a asp-action="Create"
+           asp-route-petId="@Model.Id"
+           class="btn btn-primary">
+            Yeni Aşı Ekle
+        </a>
+
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header">
+            <h5 class="mb-0">Evcil Hayvan Bilgileri</h5>
+        </div>
+
+        <div class="card-body">
+
+            <dl class="row mb-0">
+
+                <dt class="col-sm-3">Hayvan Sahibi</dt>
+                <dd class="col-sm-9">
+                    @Model.Owner.FirstName @Model.Owner.LastName
+                </dd>
+
+                <dt class="col-sm-3">Hayvan Adı</dt>
+                <dd class="col-sm-9">@Model.Name</dd>
+
+                <dt class="col-sm-3">Tür</dt>
+                <dd class="col-sm-9">@Model.Species</dd>
+
+                <dt class="col-sm-3">Irk</dt>
+                <dd class="col-sm-9">@Model.Breed</dd>
+
+                <dt class="col-sm-3">Doğum Tarihi</dt>
+                <dd class="col-sm-9">
+                    @Model.BirthDate.ToString("dd.MM.yyyy")
+                </dd>
+
+                <dt class="col-sm-3">Kilo</dt>
+                <dd class="col-sm-9">
+                    @Model.Weight.ToString("0.##") kg
+                </dd>
+
+            </dl>
+
+        </div>
+
+    </div>
+
+    @if (!Model.Vaccinations.Any())
+    {
+        <div class="alert alert-info">
+            Bu evcil hayvana ait henüz aşı kaydı bulunmamaktadır.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover align-middle">
+
+                <thead class="table-light">
+                    <tr>
+                        <th>Aşı Adı</th>
+                        <th>Aşı Tarihi</th>
+                        <th>Sonraki Doz Tarihi</th>
+                        <th>Notlar</th>
+                        <th>İşlemler</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var vaccination in Model.Vaccinations
+                        .OrderByDescending(v => v.VaccinationDate))
+                    {
+                        <tr>
+
+                            <td>@vaccination.VaccineName</td>
+
+                            <td>
+                                @vaccination.VaccinationDate.ToString("dd.MM.yyyy")
+                            </td>
+
+                            <td>
+                                @(vaccination.NextDoseDate?.ToString("dd.MM.yyyy") ?? "-")
+                            </td>
+
+                            <td>@(vaccination.Notes ?? "-")</td>
+
+                            <td>
+                                <div class="d-flex gap-2">
+
+                                    <a asp-action="Edit"
+                                       asp-route-id="@vaccination.Id"
+                                       class="btn btn-warning btn-sm">
+                                        Düzenle
+                                    </a>
+
+                                    <a asp-action="Delete"
+                                       asp-route-id="@vaccination.Id"
+                                       class="btn btn-danger btn-sm">
+                                        Sil
+                                    </a>
+
+                                </div>
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+    }
+
+    <a asp-controller="VeterinarianAppointments"
+       asp-action="Index"
+       class="btn btn-secondary">
+        Randevularıma Dön
+    </a>
+
+</div>

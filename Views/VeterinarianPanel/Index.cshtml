@@ -1,0 +1,80 @@
+﻿@{
+    ViewData["Title"] = "Veteriner Paneli";
+}
+
+<div class="container mt-4">
+
+    <h1>Veteriner Paneli</h1>
+
+    <p class="text-muted">
+        Profilinizi, çalışma saatlerinizi ve
+        randevularınızı yönetebilirsiniz.
+    </p>
+
+    <hr />
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+
+                    <h5 class="card-title">Profilim</h5>
+
+                    <p class="card-text">
+                        Kişisel bilgilerinizi, uzmanlık alanlarınızı
+                        ve sunduğunuz hizmetleri görüntüleyin.
+                    </p>
+
+                    <a asp-action="Profile"
+                       class="btn btn-primary">
+                        Profilimi Görüntüle
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+
+                    <h5 class="card-title">Müsaitlik Saatlerim</h5>
+
+                    <p class="card-text">
+                        Randevu kabul edebileceğiniz
+                        günleri ve saatleri belirleyin.
+                    </p>
+
+                    <a asp-action="Availability"
+                       class="btn btn-primary">
+                        Müsaitliğimi Düzenle
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+
+                    <h5 class="card-title">Randevularım</h5>
+
+                    <p class="card-text">
+                        Randevularınızı görüntüleyin,
+                        onaylayın ve muayene işlemlerini yönetin.
+                    </p>
+
+                    <a asp-controller="VeterinarianAppointments"
+                       asp-action="Index"
+                       class="btn btn-primary">
+                        Randevularımı Görüntüle
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

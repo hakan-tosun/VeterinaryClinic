@@ -1,0 +1,100 @@
+﻿@model VeterinaryClinic.ViewModels.ExaminationViewModel
+@using VeterinaryClinic.Models
+
+@{
+    ViewData["Title"] = "Muayeneyi Tamamla";
+
+    var appointment = (Appointment)ViewBag.Appointment;
+}
+
+<div class="container mt-4">
+
+    <h1>Muayeneyi Tamamla</h1>
+    <hr />
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header">
+            <h5 class="mb-0">Randevu Bilgileri</h5>
+        </div>
+
+        <div class="card-body">
+
+            <dl class="row mb-0">
+
+                <dt class="col-sm-3">Hayvan Sahibi</dt>
+                <dd class="col-sm-9">
+                    @appointment.Pet.Owner.FirstName
+                    @appointment.Pet.Owner.LastName
+                </dd>
+
+                <dt class="col-sm-3">Evcil Hayvan</dt>
+                <dd class="col-sm-9">@appointment.Pet.Name</dd>
+
+                <dt class="col-sm-3">Tür</dt>
+                <dd class="col-sm-9">@appointment.Pet.Species</dd>
+
+                <dt class="col-sm-3">Irk</dt>
+                <dd class="col-sm-9">@appointment.Pet.Breed</dd>
+
+                <dt class="col-sm-3">Kilo</dt>
+                <dd class="col-sm-9">
+                    @appointment.Pet.Weight.ToString("0.##") kg
+                </dd>
+
+                <dt class="col-sm-3">Hizmet</dt>
+                <dd class="col-sm-9">@appointment.Service.Name</dd>
+
+                <dt class="col-sm-3">Tarih ve Saat</dt>
+                <dd class="col-sm-9">
+                    @appointment.AppointmentDate.ToString("dd.MM.yyyy HH:mm")
+                </dd>
+
+            </dl>
+
+        </div>
+
+    </div>
+
+    <form asp-action="Complete"
+          asp-route-id="@Model.Id"
+          method="post">
+
+        <input type="hidden" asp-for="Id" />
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger"></div>
+
+        <div class="mb-3">
+
+            <label asp-for="ExaminationNotes"
+                   class="form-label">
+                Muayene Notları
+            </label>
+
+            <textarea asp-for="ExaminationNotes"
+                      class="form-control"
+                      rows="6"
+                      maxlength="2000"
+                      placeholder="Muayene bulgularını, uygulanan işlemleri ve önerilerinizi yazınız."></textarea>
+
+            <span asp-validation-for="ExaminationNotes"
+                  class="text-danger"></span>
+
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            Muayeneyi Tamamla
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Vazgeç
+        </a>
+
+    </form>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,122 @@
+﻿@model VeterinaryClinic.ViewModels.VaccinationCreateViewModel
+@using VeterinaryClinic.Models
+
+@{
+    ViewData["Title"] = "Yeni Aşı Ekle";
+
+    var pet = (Pet)ViewBag.Pet;
+    var examinationDate = (DateOnly?)ViewBag.FirstExaminationDate;
+}
+
+<div class="container mt-4">
+
+    <h1>@pet.Name - Yeni Aşı Ekle</h1>
+    <hr />
+
+    <div class="row">
+        <div class="col-md-6">
+
+            <form asp-action="Create" method="post">
+
+                <input type="hidden" asp-for="PetId" />
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger"></div>
+
+                <div class="mb-3">
+
+                    <label asp-for="VaccineName"
+                           class="form-label">
+                        Aşı Adı
+                    </label>
+
+                    <input asp-for="VaccineName"
+                           class="form-control"
+                           maxlength="100" />
+
+                    <span asp-validation-for="VaccineName"
+                          class="text-danger"></span>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label asp-for="VaccinationDate"
+                           class="form-label">
+                        Aşı Tarihi
+                    </label>
+
+                    <input asp-for="VaccinationDate"
+                           asp-format="{0:yyyy-MM-dd}"
+                           type="date"
+                           min="@examinationDate?.ToString("yyyy-MM-dd")"
+                           max="@DateTime.Today.ToString("yyyy-MM-dd")"
+                           data-msg-min="Aşı tarihi muayene tarihinden önce olamaz."
+                           data-msg-max="Aşı tarihi gelecekte olamaz."
+                           class="form-control" />
+
+                    <span asp-validation-for="VaccinationDate"
+                          class="text-danger"></span>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label asp-for="NextDoseDate"
+                           class="form-label">
+                        Sonraki Doz Tarihi
+                    </label>
+
+                    <input asp-for="NextDoseDate"
+                           type="date"
+                           class="form-control" />
+
+                    <span asp-validation-for="NextDoseDate"
+                          class="text-danger"></span>
+
+                    <div class="form-text">
+                        İsteğe bağlıdır.
+                    </div>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label asp-for="Notes"
+                           class="form-label">
+                        Notlar
+                    </label>
+
+                    <textarea asp-for="Notes"
+                              class="form-control"
+                              rows="4"
+                              maxlength="500"></textarea>
+
+                    <span asp-validation-for="Notes"
+                          class="text-danger"></span>
+
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Aşı Kaydını Oluştur
+                </button>
+
+                <a asp-action="Index"
+                   asp-route-petId="@Model.PetId"
+                   class="btn btn-secondary">
+                    Vazgeç
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script src="~/js/vaccination-form.js"
+            asp-append-version="true"></script>
+}

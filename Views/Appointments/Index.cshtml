@@ -3,16 +3,26 @@
 
 @{
     ViewData["Title"] = "Randevularım";
+
+    var groupedAppointments = Model
+        .GroupBy(a => new
+        {
+            a.PetId,
+            a.Pet.Name
+        })
+        .OrderBy(g => g.Key.Name);
 }
 
 <div class="container mt-4">
 
     <div class="d-flex justify-content-between align-items-center mb-3">
+
         <h1>Randevularım</h1>
 
         <a asp-action="Create" class="btn btn-primary">
             Yeni Randevu Al
         </a>
+
     </div>
 
     @if (TempData["SuccessMessage"] != null)
@@ -30,98 +40,142 @@
     }
     else
     {
-        <div class="table-responsive">
-            <table class="table table-bordered table-hover align-middle">
-                <thead class="table-light">
-                    <tr>
-                        <th>Evcil Hayvan</th>
-                        <th>Hizmet</th>
-                        <th>Veteriner</th>
-                        <th>Tarih ve Saat</th>
-                        <th>Süre</th>
-                        <th>Ücret</th>
-                        <th>Durum</th>
-                        <th>İşlemler</th>
-                    </tr>
-                </thead>
+        @foreach (var group in groupedAppointments)
+        {
+            <div class="card shadow-sm mb-4">
 
-                <tbody>
-                    @foreach (var appointment in Model)
-                    {
-                        <tr>
-                            <td>@appointment.Pet.Name</td>
-                            <td>@appointment.Service.Name</td>
-                            <td>
-                                @appointment.Veterinarian.FirstName
-                                @appointment.Veterinarian.LastName
-                            </td>
+                <div class="card-header d-flex justify-content-between align-items-center">
 
-                            <td>
-                                @appointment.AppointmentDate.ToString("dd.MM.yyyy HH:mm")
-                            </td>
+                    <h5 class="mb-0">
+                        @group.Key.Name
+                    </h5>
 
-                            <td>@appointment.DurationInMinutes dk.</td>
+                    <span class="text-muted">
+                        @group.Count() randevu kaydı
+                    </span>
 
-                            <td>@appointment.Price.ToString("N2") ₺</td>
+                </div>
 
-                            <td>
-                                @switch (appointment.Status)
+                <div class="card-body">
+
+                    <div class="table-responsive">
+
+                        <table class="table table-bordered table-hover align-middle mb-0">
+
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Hizmet</th>
+                                    <th>Veteriner</th>
+                                    <th>Tarih ve Saat</th>
+                                    <th>Süre</th>
+                                    <th>Ücret</th>
+                                    <th>Durum</th>
+                                    <th>İşlemler</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                @foreach (var appointment in group.OrderBy(a => a.AppointmentDate))
                                 {
-                                    case AppointmentStatus.Pending:
-                                        <span class="badge bg-warning text-dark">Bekliyor</span>
-                                        break;
+                                    <tr>
+                                        <td>@appointment.Service.Name</td>
 
-                                    case AppointmentStatus.Approved:
-                                        <span class="badge bg-success">Onaylandı</span>
-                                        break;
+                                        <td>
+                                            @appointment.Veterinarian.FirstName
+                                            @appointment.Veterinarian.LastName
+                                        </td>
 
-                                    case AppointmentStatus.Rejected:
-                                        <span class="badge bg-danger">Reddedildi</span>
-                                        break;
+                                        <td>
+                                            @appointment.AppointmentDate.ToString("dd.MM.yyyy HH:mm")
+                                        </td>
 
-                                    case AppointmentStatus.Completed:
-                                        <span class="badge bg-primary">Tamamlandı</span>
-                                        break;
+                                        <td>
+                                            @appointment.DurationInMinutes dk.
+                                        </td>
 
-                                    case AppointmentStatus.Cancelled:
-                                        <span class="badge bg-secondary">İptal Edildi</span>
-                                        break;
+                                        <td>
+                                            @appointment.Price.ToString("N2") ₺
+                                        </td>
+
+                                        <td>
+                                            @switch (appointment.Status)
+                                            {
+                                                case AppointmentStatus.Pending:
+                                                    <span class="badge bg-warning text-dark">
+                                                        Bekliyor
+                                                    </span>
+                                                    break;
+
+                                                case AppointmentStatus.Approved:
+                                                    <span class="badge bg-success">
+                                                        Onaylandı
+                                                    </span>
+                                                    break;
+
+                                                case AppointmentStatus.Rejected:
+                                                    <span class="badge bg-danger">
+                                                        Reddedildi
+                                                    </span>
+                                                    break;
+
+                                                case AppointmentStatus.Completed:
+                                                    <span class="badge bg-primary">
+                                                        Tamamlandı
+                                                    </span>
+                                                    break;
+
+                                                case AppointmentStatus.Cancelled:
+                                                    <span class="badge bg-secondary">
+                                                        İptal Edildi
+                                                    </span>
+                                                    break;
+                                            }
+                                        </td>
+
+                                        <td>
+                                            @if (appointment.AppointmentDate >= DateTime.Now.AddHours(1) &&
+                                                 (appointment.Status == AppointmentStatus.Pending ||
+                                                  appointment.Status == AppointmentStatus.Approved))
+                                            {
+                                                <div class="d-flex gap-2">
+
+                                                    @if (appointment.Status == AppointmentStatus.Pending)
+                                                    {
+                                                        <a asp-action="Edit"
+                                                           asp-route-id="@appointment.Id"
+                                                           class="btn btn-warning btn-sm">
+                                                            Düzenle
+                                                        </a>
+                                                    }
+
+                                                    <a asp-action="Cancel"
+                                                       asp-route-id="@appointment.Id"
+                                                       class="btn btn-danger btn-sm">
+                                                        İptal Et
+                                                    </a>
+
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                <span class="text-muted">-</span>
+                                            }
+                                        </td>
+
+                                    </tr>
                                 }
-                            </td>
 
-                            <td>
-                                @if (appointment.AppointmentDate >= DateTime.Now.AddHours(1) &&
-                                     (appointment.Status == AppointmentStatus.Pending ||
-                                      appointment.Status == AppointmentStatus.Approved))
-                                {
-                                    <div class="d-flex gap-2">
+                            </tbody>
 
-                                        @if (appointment.Status == AppointmentStatus.Pending)
-                                        {
-                                            <a asp-action="Edit"
-                                               asp-route-id="@appointment.Id"
-                                               class="btn btn-warning btn-sm">
-                                                Düzenle
-                                            </a>
-                                        }
+                        </table>
 
-                                        <a asp-action="Cancel"
-                                           asp-route-id="@appointment.Id"
-                                           class="btn btn-danger btn-sm">
-                                            İptal Et
-                                        </a>
+                    </div>
 
-                                    </div>
-                                }
-                                else
-                                {
-                                    <span class="text-muted">-</span>
-                                }
-                            </td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
-        </div>
+                </div>
+
+            </div>
+        }
     }
+
 </div>

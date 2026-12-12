@@ -1,4 +1,5 @@
 ﻿@model VeterinaryClinic.Models.Pet
+@using VeterinaryClinic.Models
 
 @{
     ViewData["Title"] = "Evcil Hayvan Detayları";
@@ -10,12 +11,14 @@
     <hr />
 
     <div class="card shadow-sm mb-4">
+
         <div class="card-header">
-            <h4>Genel Bilgiler</h4>
+            <h5 class="mb-0">Genel Bilgiler</h5>
         </div>
 
         <div class="card-body">
-            <dl class="row">
+
+            <dl class="row mb-0">
 
                 <dt class="col-sm-3">Hayvan Adı</dt>
                 <dd class="col-sm-9">@Model.Name</dd>
@@ -37,6 +40,133 @@
                 </dd>
 
             </dl>
+
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header">
+            <h5 class="mb-0">Aşı Geçmişi</h5>
+        </div>
+
+        <div class="card-body">
+
+            @if (!Model.Vaccinations.Any())
+            {
+                <p class="text-muted mb-0">
+                    Henüz aşı kaydı bulunmamaktadır.
+                </p>
+            }
+            else
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-bordered table-hover align-middle mb-0">
+
+                        <thead class="table-light">
+                            <tr>
+                                <th>Aşı Adı</th>
+                                <th>Aşı Tarihi</th>
+                                <th>Sonraki Doz Tarihi</th>
+                                <th>Notlar</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var vaccination in Model.Vaccinations
+                                .OrderByDescending(v => v.VaccinationDate))
+                            {
+                                <tr>
+                                    <td>@vaccination.VaccineName</td>
+
+                                    <td>
+                                        @vaccination.VaccinationDate.ToString("dd.MM.yyyy")
+                                    </td>
+
+                                    <td>
+                                        @(vaccination.NextDoseDate?.ToString("dd.MM.yyyy") ?? "-")
+                                    </td>
+
+                                    <td class="text-break">
+                                        @(vaccination.Notes ?? "-")
+                                    </td>
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header">
+            <h5 class="mb-0">Muayene Geçmişi</h5>
+        </div>
+
+        <div class="card-body">
+
+            @if (!Model.Appointments.Any())
+            {
+                <p class="text-muted mb-0">
+                    Henüz tamamlanmış muayene bulunmamaktadır.
+                </p>
+            }
+            else
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-bordered table-hover align-middle mb-0">
+
+                        <thead class="table-light">
+                            <tr>
+                                <th>Muayene Tarihi</th>
+                                <th>Veteriner</th>
+                                <th>Hizmet</th>
+                                <th>Muayene Notları</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var appointment in Model.Appointments
+                                .OrderByDescending(a => a.AppointmentDate))
+                            {
+                                <tr>
+
+                                    <td>
+                                        @appointment.AppointmentDate.ToString("dd.MM.yyyy HH:mm")
+                                    </td>
+
+                                    <td>
+                                        @appointment.Veterinarian.FirstName
+                                        @appointment.Veterinarian.LastName
+                                    </td>
+
+                                    <td>@appointment.Service.Name</td>
+
+                                    <td class="text-break align-top"
+                                        style="white-space: pre-line;">
+                                        @(appointment.ExaminationNotes?.Trim() ?? "-")
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+
         </div>
     </div>
 

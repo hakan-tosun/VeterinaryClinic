@@ -319,5 +319,124 @@ namespace VeterinaryClinic.Services
                 .ToListAsync();
         }
 
+        public async Task<List<Appointment>> GetVeterinarianAppointmentsAsync(string userId)
+        {
+            return await _context.Appointments
+                .Include(a => a.Pet)
+                    .ThenInclude(p => p.Owner)
+                .Include(a => a.Service)
+                .Include(a => a.Veterinarian)
+                .Where(a => a.Veterinarian.UserId == userId)
+                .OrderByDescending(a => a.AppointmentDate)
+                .ToListAsync();
+        }
+
+        public async Task<string?> UpdateAppointmentStatusAsync(
+            int id,
+            string userId,
+            AppointmentStatus newStatus)
+        {
+            await using var transaction = await _context.Database
+                .BeginTransactionAsync(IsolationLevel.Serializable);
+
+            var appointment = await _context.Appointments
+                .Include(a => a.Veterinarian)
+                .FirstOrDefaultAsync(a =>
+                    a.Id == id &&
+                    a.Veterinarian.UserId == userId);
+
+            if (appointment == null)
+            {
+                return "Randevu bulunamadı.";
+            }
+
+            if (appointment.Status != AppointmentStatus.Pending)
+            {
+                return "Yalnızca bekleyen randevular üzerinde bu işlem yapılabilir.";
+            }
+
+            if (newStatus != AppointmentStatus.Approved &&
+                newStatus != AppointmentStatus.Rejected)
+            {
+                return "Geçersiz randevu durumu.";
+            }
+
+            if (newStatus == AppointmentStatus.Approved &&
+                appointment.AppointmentDate <= DateTime.Now)
+            {
+                return "Geçmiş randevular onaylanamaz.";
+            }
+
+            if (newStatus == AppointmentStatus.Approved &&
+                !appointment.Veterinarian.IsActive)
+            {
+                return "Pasif veterinerler randevu onaylayamaz.";
+            }
+
+            appointment.Status = newStatus;
+
+            await _context.SaveChangesAsync();
+            await transaction.CommitAsync();
+
+            return null;
+        }
+
+        public async Task<Appointment?> GetVeterinarianAppointmentAsync(int id, string userId)
+        {
+            return await _context.Appointments
+                .Include(a => a.Pet)
+                    .ThenInclude(p => p.Owner)
+                .Include(a => a.Service)
+                .Include(a => a.Veterinarian)
+                .FirstOrDefaultAsync(a =>
+                    a.Id == id &&
+                    a.Veterinarian.UserId == userId);
+        }
+
+        public async Task<string?> CompleteAppointmentAsync(
+            int id,
+            string userId,
+            string examinationNotes)
+        {
+            await using var transaction = await _context.Database
+                .BeginTransactionAsync(IsolationLevel.Serializable);
+
+            var appointment = await GetVeterinarianAppointmentAsync(
+                id, userId);
+
+            if (appointment == null)
+            {
+                return "Randevu bulunamadı.";
+            }
+
+            if (appointment.Status != AppointmentStatus.Approved)
+            {
+                return "Yalnızca onaylanmış randevular tamamlanabilir.";
+            }
+
+            if (appointment.AppointmentDate > DateTime.Now)
+            {
+                return "Randevu zamanı gelmeden muayene tamamlanamaz.";
+            }
+
+            if (string.IsNullOrWhiteSpace(examinationNotes))
+            {
+                return "Muayene notu zorunludur.";
+            }
+
+            if (examinationNotes.Length > 2000)
+            {
+                return "Muayene notu en fazla 2000 karakter olabilir.";
+            }
+
+            appointment.ExaminationNotes = examinationNotes.Trim();
+            appointment.Status = AppointmentStatus.Completed;
+
+            await _context.SaveChangesAsync();
+            await transaction.CommitAsync();
+
+            return null;
+        }
+
     }
 }

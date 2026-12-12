@@ -3,6 +3,10 @@
 
 @{
     ViewData["Title"] = "Randevu Yönetimi";
+
+    var groupedAppointments = Model
+        .GroupBy(a => a.AppointmentDate.Date)
+        .OrderBy(g => g.Key);
 }
 
 <div class="container mt-4">
@@ -25,91 +29,118 @@
     }
     else
     {
-        <div class="table-responsive">
-            <table class="table table-bordered table-hover align-middle">
+        @foreach (var group in groupedAppointments)
+        {
+            <div class="card shadow-sm mb-4">
 
-                <thead class="table-light">
-                    <tr>
-                        <th>Hayvan Sahibi</th>
-                        <th>Evcil Hayvan</th>
-                        <th>Hizmet</th>
-                        <th>Veteriner</th>
-                        <th>Tarih ve Saat</th>
-                        <th>Süre</th>
-                        <th>Ücret</th>
-                        <th>Durum</th>
-                    </tr>
-                </thead>
+                <div class="card-header d-flex justify-content-between align-items-center">
 
-                <tbody>
-                    @foreach (var appointment in Model)
-                    {
-                        <tr>
-                            <td>
-                                @appointment.Pet.Owner.FirstName
-                                @appointment.Pet.Owner.LastName
-                            </td>
+                    <h5 class="mb-0">
+                        @group.Key.ToString("dd MMMM yyyy - dddd")
+                    </h5>
 
-                            <td>@appointment.Pet.Name</td>
+                    <span class="text-muted">
+                        @group.Count() randevu kaydı
+                    </span>
 
-                            <td>@appointment.Service.Name</td>
+                </div>
 
-                            <td>
-                                @appointment.Veterinarian.FirstName
-                                @appointment.Veterinarian.LastName
-                            </td>
+                <div class="card-body">
 
-                            <td>
-                                @appointment.AppointmentDate.ToString("dd.MM.yyyy HH:mm")
-                            </td>
+                    <div class="table-responsive">
 
-                            <td>
-                                @appointment.DurationInMinutes dk.
-                            </td>
+                        <table class="table table-bordered table-hover align-middle mb-0">
 
-                            <td>
-                                @appointment.Price.ToString("N2") ₺
-                            </td>
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Hayvan Sahibi</th>
+                                    <th>Evcil Hayvan</th>
+                                    <th>Hizmet</th>
+                                    <th>Veteriner</th>
+                                    <th>Saat</th>
+                                    <th>Süre</th>
+                                    <th>Ücret</th>
+                                    <th>Durum</th>
+                                </tr>
+                            </thead>
 
-                            <td>
-                                @switch (appointment.Status)
+                            <tbody>
+
+                                @foreach (var appointment in group.OrderBy(a => a.AppointmentDate))
                                 {
-                                    case AppointmentStatus.Pending:
-                                        <span class="badge bg-warning text-dark">
-                                            Bekliyor
-                                        </span>
-                                        break;
+                                    <tr>
+                                        <td>
+                                            @appointment.Pet.Owner.FirstName
+                                            @appointment.Pet.Owner.LastName
+                                        </td>
 
-                                    case AppointmentStatus.Approved:
-                                        <span class="badge bg-success">
-                                            Onaylandı
-                                        </span>
-                                        break;
+                                        <td>@appointment.Pet.Name</td>
 
-                                    case AppointmentStatus.Rejected:
-                                        <span class="badge bg-danger">
-                                            Reddedildi
-                                        </span>
-                                        break;
+                                        <td>@appointment.Service.Name</td>
 
-                                    case AppointmentStatus.Completed:
-                                        <span class="badge bg-primary">
-                                            Tamamlandı
-                                        </span>
-                                        break;
+                                        <td>
+                                            @appointment.Veterinarian.FirstName
+                                            @appointment.Veterinarian.LastName
+                                        </td>
 
-                                    case AppointmentStatus.Cancelled:
-                                        <span class="badge bg-secondary">
-                                            İptal Edildi
-                                        </span>
-                                        break;
+                                        <td>
+                                            @appointment.AppointmentDate.ToString("HH:mm")
+                                        </td>
+
+                                        <td>
+                                            @appointment.DurationInMinutes dk.
+                                        </td>
+
+                                        <td>
+                                            @appointment.Price.ToString("N2") ₺
+                                        </td>
+
+                                        <td>
+                                            @switch (appointment.Status)
+                                            {
+                                                case AppointmentStatus.Pending:
+                                                    <span class="badge bg-warning text-dark">
+                                                        Bekliyor
+                                                    </span>
+                                                    break;
+
+                                                case AppointmentStatus.Approved:
+                                                    <span class="badge bg-success">
+                                                        Onaylandı
+                                                    </span>
+                                                    break;
+
+                                                case AppointmentStatus.Rejected:
+                                                    <span class="badge bg-danger">
+                                                        Reddedildi
+                                                    </span>
+                                                    break;
+
+                                                case AppointmentStatus.Completed:
+                                                    <span class="badge bg-primary">
+                                                        Tamamlandı
+                                                    </span>
+                                                    break;
+
+                                                case AppointmentStatus.Cancelled:
+                                                    <span class="badge bg-secondary">
+                                                        İptal Edildi
+                                                    </span>
+                                                    break;
+                                            }
+                                        </td>
+                                    </tr>
                                 }
-                            </td>
-                        </tr>
-                    }
-                </tbody>
 
-            </table>
-        </div>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
     }
 </div>

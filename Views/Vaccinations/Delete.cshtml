@@ -1,0 +1,59 @@
+﻿@model VeterinaryClinic.Models.Vaccination
+
+@{
+    ViewData["Title"] = "Aşı Kaydını Sil";
+}
+
+<div class="container mt-4">
+
+    <h1>Aşı Kaydını Sil</h1>
+    <hr />
+
+    <div asp-validation-summary="ModelOnly"
+         class="text-danger"></div>
+
+    <div class="alert alert-warning">
+        Aşağıdaki aşı kaydını silmek istediğinizden
+        emin misiniz? Bu işlem geri alınamaz.
+    </div>
+
+    <dl class="row">
+
+        <dt class="col-sm-3">Evcil Hayvan</dt>
+        <dd class="col-sm-9">@Model.Pet.Name</dd>
+
+        <dt class="col-sm-3">Aşı Adı</dt>
+        <dd class="col-sm-9">@Model.VaccineName</dd>
+
+        <dt class="col-sm-3">Aşı Tarihi</dt>
+        <dd class="col-sm-9">
+            @Model.VaccinationDate.ToString("dd.MM.yyyy")
+        </dd>
+
+        <dt class="col-sm-3">Sonraki Doz Tarihi</dt>
+        <dd class="col-sm-9">
+            @(Model.NextDoseDate?.ToString("dd.MM.yyyy") ?? "-")
+        </dd>
+
+        <dt class="col-sm-3">Notlar</dt>
+        <dd class="col-sm-9">@(Model.Notes ?? "-")</dd>
+
+    </dl>
+
+    <form asp-action="Delete"
+          asp-route-id="@Model.Id"
+          method="post">
+
+        <button type="submit" class="btn btn-danger">
+            Aşı Kaydını Sil
+        </button>
+
+        <a asp-action="Index"
+           asp-route-petId="@Model.PetId"
+           class="btn btn-secondary">
+            Vazgeç
+        </a>
+
+    </form>
+
+</div>

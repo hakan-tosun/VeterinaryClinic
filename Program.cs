@@ -30,6 +30,8 @@ builder.Services.AddControllersWithViews();
 
 builder.Services.AddScoped<AppointmentService>();
 
+builder.Services.AddScoped<VaccinationService>();
+
 var app = builder.Build();
 
 var culture = new CultureInfo("tr-TR");

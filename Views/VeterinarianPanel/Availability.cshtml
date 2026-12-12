@@ -1,0 +1,139 @@
+﻿@model VeterinaryClinic.ViewModels.AvailabilityEditViewModel
+
+@{
+    ViewData["Title"] = "Müsaitlik Saatlerim";
+}
+
+<div class="container mt-4">
+
+    <h1>Müsaitlik Saatlerim</h1>
+    <hr />
+
+    @if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+    <div class="alert alert-info">
+        Randevu kabul edebileceğiniz günleri ve saatleri
+        belirleyebilirsiniz. Müsaitlik saatleriniz kliniğin
+        çalışma saatleri içerisinde olmalıdır.
+    </div>
+
+    <form asp-action="Availability" method="post">
+
+        <div asp-validation-summary="All"
+             class="text-danger"></div>
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered align-middle"
+                   id="availabilityTable">
+
+                <thead class="table-light">
+                    <tr>
+                        <th>Gün</th>
+                        <th>Klinik Çalışma Saatleri</th>
+                        <th>Müsaitim</th>
+                        <th>Başlangıç Saati</th>
+                        <th>Bitiş Saati</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @for (int i = 0; i < Model.Availabilities.Count; i++)
+                    {
+                        var item = Model.Availabilities[i];
+
+                        <tr data-clinic-closed="@item.IsClinicClosed.ToString().ToLowerInvariant()"
+                            data-clinic-opening="@item.ClinicOpeningTime.ToString("HH:mm")"
+                            data-clinic-closing="@item.ClinicClosingTime.ToString("HH:mm")">
+
+                            <td>
+                                @(System.Globalization.CultureInfo
+                                    .GetCultureInfo("tr-TR")
+                                    .DateTimeFormat
+                                    .GetDayName(item.DayOfWeek))
+
+                                <input type="hidden"
+                                       asp-for="Availabilities[i].DayOfWeek" />
+                            </td>
+
+                            <td>
+                                @if (item.IsClinicClosed)
+                                {
+                                    <span class="text-danger">
+                                        Kapalı
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span>
+                                        @item.ClinicOpeningTime.ToString("HH:mm")
+                                        -
+                                        @item.ClinicClosingTime.ToString("HH:mm")
+                                    </span>
+                                }
+                            </td>
+
+                            <td class="text-center">
+                                <input asp-for="Availabilities[i].IsAvailable"
+                                       class="form-check-input border-secondary availability-checkbox"
+                                       style="width: 22px; height: 22px;"
+                                       disabled="@item.IsClinicClosed" />
+                            </td>
+
+                            <td>
+                                <input asp-for="Availabilities[i].StartTime"
+                                       asp-format="{0:HH:mm}"
+                                       type="time"
+                                       class="form-control start-time"
+                                       readonly="@(!item.IsAvailable || item.IsClinicClosed)" />
+
+                                <span asp-validation-for="Availabilities[i].StartTime"
+                                      class="text-danger"></span>
+                            </td>
+
+                            <td>
+                                <input asp-for="Availabilities[i].EndTime"
+                                       asp-format="{0:HH:mm}"
+                                       type="time"
+                                       class="form-control end-time"
+                                       readonly="@(!item.IsAvailable || item.IsClinicClosed)" />
+
+                                <span asp-validation-for="Availabilities[i].EndTime"
+                                      class="text-danger"></span>
+
+                                <span class="text-danger time-error"></span>
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Değişiklikleri Kaydet
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Veteriner Paneline Dön
+        </a>
+
+    </form>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script src="~/js/veterinarian-availability.js"
+            asp-append-version="true"></script>
+}
