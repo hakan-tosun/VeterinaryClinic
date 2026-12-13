@@ -2,6 +2,7 @@
 using VeterinaryClinic.Data;
 using VeterinaryClinic.Models;
 using System.Data;
+using VeterinaryClinic.DTOs;
 
 namespace VeterinaryClinic.Services
 {
@@ -436,6 +437,34 @@ namespace VeterinaryClinic.Services
             await transaction.CommitAsync();
 
             return null;
+        }
+
+        public async Task<bool> ServiceExistsAsync(int serviceId)
+        {
+            return await _context.Services
+                .AnyAsync(s => s.Id == serviceId);
+        }
+
+        public async Task<List<ServiceReportDto>> GetServiceReportAsync()
+        {
+            return await _context.Services
+                .Select(s => new ServiceReportDto
+                {
+                    ServiceId = s.Id,
+
+                    ServiceName = s.Name,
+
+                    TotalAppointments = s.Appointments.Count(),
+
+                    CompletedAppointments = s.Appointments.Count(a =>
+                        a.Status == AppointmentStatus.Completed),
+
+                    Revenue = s.Appointments
+                        .Where(a => a.Status == AppointmentStatus.Completed)
+                        .Sum(a => (decimal?)a.Price) ?? 0m
+                })
+                .OrderBy(s => s.ServiceName)
+                .ToListAsync();
         }
 
     }

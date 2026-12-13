@@ -149,26 +149,6 @@ namespace VeterinaryClinic.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> GetVeterinarians(int serviceId)
-        {
-            if (serviceId <= 0)
-            {
-                return BadRequest();
-            }
-
-            var veterinarians = await _appointmentService
-                .GetAvailableVeterinariansAsync(serviceId);
-
-            var result = veterinarians.Select(v => new
-            {
-                id = v.Id,
-                name = $"{v.FirstName} {v.LastName}"
-            });
-
-            return Json(result);
-        }
-
-        [HttpGet]
         public async Task<IActionResult> Edit(int id)
         {
             var userId = _userManager.GetUserId(User);

@@ -1,4 +1,5 @@
-﻿// @ts-nocheck
+﻿
+// @ts-nocheck
 
 $(document).ready(function () {
 
@@ -27,7 +28,7 @@ $(document).ready(function () {
         );
 
         currentRequest = $.ajax({
-            url: "/Appointments/GetVeterinarians",
+            url: "/api/veterinarians",
             type: "GET",
             data: { serviceId: serviceId },
 
