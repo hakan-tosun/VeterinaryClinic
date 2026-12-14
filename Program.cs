@@ -32,6 +32,21 @@ builder.Services.AddScoped<AppointmentService>();
 
 builder.Services.AddScoped<VaccinationService>();
 
+builder.Services.AddHttpContextAccessor();
+
+builder.Services.AddMcpServer()
+    .WithHttpTransport()
+    .WithToolsFromAssembly();
+
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy("McpMember", policy =>
+    {
+        policy.RequireAuthenticatedUser();
+        policy.RequireRole("Member");
+    });
+});
+
 var app = builder.Build();
 
 var culture = new CultureInfo("tr-TR");
@@ -61,11 +76,15 @@ else
 app.UseHttpsRedirection();
 app.UseRouting();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapStaticAssets();
 
 app.MapControllers();
+
+app.MapMcp("/mcp")
+    .RequireAuthorization("McpMember");
 
 app.MapControllerRoute(
     name: "default",

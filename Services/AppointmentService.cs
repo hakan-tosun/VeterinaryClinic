@@ -467,5 +467,109 @@ namespace VeterinaryClinic.Services
                 .ToListAsync();
         }
 
+        public async Task<List<AvailableSlotDto>> GetAvailableSlotsAsync(
+            int serviceId, DateOnly date)
+        {
+            var result = new List<AvailableSlotDto>();
+
+            var service = await _context.Services.FindAsync(serviceId);
+
+            if (service == null ||
+                date < DateOnly.FromDateTime(DateTime.Today))
+            {
+                return result;
+            }
+
+            var veterinarians = await GetAvailableVeterinariansAsync(serviceId);
+
+            var dayStart = date.ToDateTime(TimeOnly.MinValue);
+            var dayEnd = dayStart.AddDays(1);
+            var now = DateTime.Now;
+
+            foreach (var veterinarian in veterinarians)
+            {
+                // Klinik çalışma saatlerini getir
+                var clinicHour = await _context.ClinicWorkingHours
+                    .FirstOrDefaultAsync(h =>
+                        h.ClinicId == veterinarian.ClinicId &&
+                        h.DayOfWeek == date.DayOfWeek);
+
+                if (clinicHour == null || clinicHour.IsClosed)
+                {
+                    continue;
+                }
+
+                // Veterinerin seçilen gündeki müsaitliğini getir
+                var availability = await _context.VeterinarianAvailabilities
+                    .FirstOrDefaultAsync(a =>
+                        a.VeterinarianId == veterinarian.Id &&
+                        a.DayOfWeek == date.DayOfWeek);
+
+                if (availability == null)
+                {
+                    continue;
+                }
+
+                // Klinik ve veteriner çalışma saatlerinin kesişimini bul
+                var startTime = availability.StartTime > clinicHour.OpeningTime
+                    ? availability.StartTime
+                    : clinicHour.OpeningTime;
+
+                var endTime = availability.EndTime < clinicHour.ClosingTime
+                    ? availability.EndTime
+                    : clinicHour.ClosingTime;
+
+                var start = date.ToDateTime(startTime);
+                var end = date.ToDateTime(endTime);
+
+                // Veterinerin mevcut randevularını getir
+                var appointments = await _context.Appointments
+                    .Where(a =>
+                        a.VeterinarianId == veterinarian.Id &&
+                        a.AppointmentDate >= dayStart &&
+                        a.AppointmentDate < dayEnd &&
+                        (a.Status == AppointmentStatus.Pending ||
+                         a.Status == AppointmentStatus.Approved))
+                    .ToListAsync();
+
+                // 15 dakikalık aralıklarla uygun saatleri kontrol et
+                for (var slot = start;
+                     slot.AddMinutes(service.DurationInMinutes) <= end;
+                     slot = slot.AddMinutes(15))
+                {
+                    if (slot <= now)
+                    {
+                        continue;
+                    }
+
+                    var slotEnd = slot.AddMinutes(
+                        service.DurationInMinutes);
+
+                    var hasConflict = appointments.Any(a =>
+                        a.AppointmentDate < slotEnd &&
+                        a.AppointmentDate.AddMinutes(a.DurationInMinutes) > slot);
+
+                    if (hasConflict)
+                    {
+                        continue;
+                    }
+
+                    result.Add(new AvailableSlotDto
+                    {
+                        VeterinarianId = veterinarian.Id,
+                        VeterinarianName =
+                            $"{veterinarian.FirstName} {veterinarian.LastName}",
+                        StartTime = slot,
+                        EndTime = slotEnd
+                    });
+                }
+            }
+
+            return result
+                .OrderBy(s => s.StartTime)
+                .ThenBy(s => s.VeterinarianName)
+                .ToList();
+        }
+
     }
 }
