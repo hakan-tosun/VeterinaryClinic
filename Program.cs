@@ -47,6 +47,25 @@ builder.Services.AddAuthorization(options =>
     });
 });
 
+builder.Services.AddHttpClient<AiAssistantService>();
+
+builder.Services.AddHttpClient<AiAssistantService>();
+builder.Services.AddScoped<McpClientService>();
+
+builder.Services.AddScoped<ChatHistoryService>();
+
+builder.Services.AddScoped<PendingAppointmentService>();
+
+builder.Services.AddDistributedMemoryCache();
+
+builder.Services.AddSession(options =>
+{
+    options.IdleTimeout = TimeSpan.FromMinutes(30);
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
+    options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+});
+
 var app = builder.Build();
 
 var culture = new CultureInfo("tr-TR");
@@ -78,6 +97,8 @@ app.UseRouting();
 
 app.UseAuthentication();
 app.UseAuthorization();
+
+app.UseSession();
 
 app.MapStaticAssets();
 

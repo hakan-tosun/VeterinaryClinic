@@ -1,0 +1,83 @@
+﻿@if (User.Identity?.IsAuthenticated == true &&
+     User.IsInRole("Member"))
+{
+    <button id="assistantToggle"
+            type="button"
+            class="assistant-toggle"
+            aria-label="Asistanı aç"
+            aria-expanded="false">
+        💬
+    </button>
+
+    <div id="assistantPanel"
+         class="assistant-panel"
+         hidden>
+
+        <div class="assistant-header">
+            <span>Veteriner Asistanı</span>
+
+            <div>
+                <button id="assistantClear"
+                        type="button"
+                        title="Sohbeti temizle">
+                    ↻
+                </button>
+
+                <button id="assistantExpand"
+                        type="button"
+                        title="Pencereyi büyüt"
+                        aria-label="Pencereyi büyüt"
+                        aria-pressed="false">
+                    ⛶
+                </button>
+
+                <button id="assistantClose"
+                        type="button"
+                        title="Kapat">
+                    ×
+                </button>
+            </div>
+        </div>
+
+        <div id="assistantMessages"
+             class="assistant-messages"
+             role="log"
+             aria-live="polite">
+
+            <div class="assistant-message assistant-bot">
+                Merhaba! Aşı takvimi ve randevu
+                işlemlerinizde size yardımcı olabilirim.
+            </div>
+
+        </div>
+
+        <form id="assistantForm"
+              class="assistant-form"
+              action="@Url.Action("SendMessage", "Assistant")"
+              data-clear-url="@Url.Action("ClearHistory", "Assistant")"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <input id="assistantInput"
+                   name="message"
+                   type="text"
+                   maxlength="1000"
+                   placeholder="Mesajınızı yazın..."
+                   autocomplete="off"
+                   aria-label="Mesajınız"
+                   required />
+
+            <button id="assistantSend"
+                    type="submit">
+                Gönder
+            </button>
+
+        </form>
+
+        <div class="assistant-disclaimer">
+            Yapay zekâ yanıtlarında hata olabilir.
+        </div>
+
+    </div>
+}
