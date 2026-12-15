@@ -4,72 +4,126 @@
     ViewData["Title"] = "Evcil Hayvanlarım";
 }
 
-<div class="container mt-4">
+<div class="pets-page">
 
-    <h1>Evcil Hayvanlarım</h1>
-    <hr />
+    <h1 class="page-heading">Evcil Hayvanlarım</h1>
 
-    <a asp-action="Create" class="btn btn-success mb-3">
-        Yeni Evcil Hayvan Ekle
-    </a>
+    <div class="pet-page-actions">
+
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-plus-lg"></i>
+            Yeni Evcil Hayvan Ekle
+        </a>
+
+    </div>
 
     @if (!Model.Any())
     {
-        <div class="alert alert-info">
-            Henüz kayıtlı evcil hayvanınız bulunmamaktadır.
+        <div class="pet-empty-state">
+
+            <i class="bi bi-heart"></i>
+
+            <h3>Henüz kayıtlı evcil hayvanınız yok.</h3>
+
+            <p>
+                Evcil hayvanınızı ekleyerek sağlık geçmişini
+                takip edebilir ve randevu oluşturabilirsiniz.
+            </p>
+
         </div>
     }
     else
     {
-        <div class="table-responsive">
+        <div class="row g-4">
 
-            <table class="table table-bordered table-striped align-middle">
+            @foreach (var pet in Model)
+            {
+                
+                var iconName = pet.Species.Trim().ToLower(
+                System.Globalization.CultureInfo.GetCultureInfo("tr-TR"))
+                switch
+                {
+                    "kedi" => "cat",
+                    "köpek" => "dog",
+                    "kuş" => "bird",
+                    "balık" => "fish",
+                    "tavşan" => "rabbit",
+                    _ => "heart"
+                };
 
-                <thead class="table-dark">
-                    <tr>
-                        <th>Ad</th>
-                        <th>Tür</th>
-                        <th>Irk</th>
-                        <th>Doğum Tarihi</th>
-                        <th>Kilo</th>
-                        <th>İşlemler</th>
-                    </tr>
-                </thead>
+                <div class="col-md-6 col-lg-4">
 
-                <tbody>
-                    @foreach (var pet in Model)
-                    {
-                        <tr>
-                            <td>@pet.Name</td>
-                            <td>@pet.Species</td>
-                            <td>@pet.Breed</td>
-                            <td>@pet.BirthDate.ToString("dd.MM.yyyy")</td>
-                            <td>@pet.Weight.ToString("0.##") kg</td>
+                    <article class="pet-card">
 
-                            <td>
+                        <div class="pet-card-header">
+
+                            <i data-lucide="@iconName" aria-hidden="true"></i>
+
+                            <div>
+                                <h3>@pet.Name</h3>
+                                <span>@pet.Species</span>
+                            </div>
+
+                        </div>
+
+                        <div class="pet-card-body">
+
+                            <div class="pet-info-row">
+                                <span>Irk</span>
+                                <strong>@pet.Breed</strong>
+                            </div>
+
+                            <div class="pet-info-row">
+                                <span>Doğum Tarihi</span>
+                                <strong>
+                                    @pet.BirthDate.ToString("dd.MM.yyyy")
+                                </strong>
+                            </div>
+
+                            <div class="pet-info-row">
+                                <span>Kilo</span>
+                                <strong>
+                                    @pet.Weight.ToString("0.##") kg
+                                </strong>
+                            </div>
+
+                            <div class="pet-card-actions">
+
                                 <a asp-action="Details"
                                    asp-route-id="@pet.Id"
                                    class="btn btn-primary btn-sm">
+
+                                    <i class="bi bi-eye"></i>
                                     Detay
+
                                 </a>
 
                                 <a asp-action="Edit"
                                    asp-route-id="@pet.Id"
-                                   class="btn btn-warning btn-sm">
+                                   class="btn btn-outline-primary btn-sm">
+
+                                    <i class="bi bi-pencil"></i>
                                     Düzenle
+
                                 </a>
 
                                 <a asp-action="Delete"
                                    asp-route-id="@pet.Id"
-                                   class="btn btn-danger btn-sm">
-                                    Sil
-                                </a>
-                            </td>
-                        </tr>
-                    }
-                </tbody>
+                                   class="btn btn-outline-danger btn-sm">
 
-            </table>
+                                    <i class="bi bi-trash"></i>
+                                    Sil
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+            }
 
         </div>
     }

@@ -1,0 +1,97 @@
+﻿/* Yönetim paneli başlığı */
+
+.dashboard-heading {
+    background-color: var(--clinic-primary);
+    border-bottom: 3px solid var(--clinic-accent);
+    border-radius: 8px;
+    padding: 12px 20px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+    .dashboard-heading h1 {
+        color: white;
+        font-size: 24px;
+        font-weight: 600;
+        margin-bottom: 2px;
+    }
+
+    .dashboard-heading p {
+        color: var(--clinic-primary-light);
+        font-size: 13px;
+        margin-bottom: 0;
+    }
+
+
+/* Yönetim kartları */
+
+.management-card {
+    height: 100%;
+    background-color: var(--clinic-white);
+    border: 1px solid var(--clinic-border);
+    border-radius: 8px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .management-card:hover {
+        border-color: var(--clinic-primary);
+        box-shadow: 0 4px 12px rgba(20, 33, 61, 0.07);
+    }
+
+.management-icon {
+    color: var(--clinic-primary);
+    font-size: 32px;
+    line-height: 1;
+    margin-bottom: 18px;
+}
+
+.management-card h3 {
+    color: var(--clinic-text);
+    font-size: 21px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.management-card p {
+    color: var(--clinic-muted);
+    font-size: 14px;
+    margin-bottom: 24px;
+    flex-grow: 1;
+}
+
+
+/* Yönetim butonları */
+
+.management-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 14px;
+    font-size: 14px;
+    margin-top: auto;
+}
+
+    .management-button i {
+        font-size: 16px;
+    }
+
+
+/* Mobil uyumluluk */
+
+@media (max-width: 576px) {
+    .dashboard-heading {
+        padding: 20px;
+    }
+
+        .dashboard-heading h1 {
+            font-size: 25px;
+        }
+
+    .management-card {
+        padding: 20px;
+    }
+}

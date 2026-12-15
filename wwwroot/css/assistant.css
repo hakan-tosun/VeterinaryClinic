@@ -1,58 +1,125 @@
-﻿.assistant-toggle {
+﻿/* Asistan açma butonu */
+
+.assistant-toggle {
     position: fixed;
     right: 24px;
     bottom: 24px;
     width: 58px;
     height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     border: none;
+    border-bottom: 3px solid var(--clinic-accent);
     border-radius: 50%;
-    background-color: #176b87;
-    color: white;
-    font-size: 24px;
+    background-color: var(--clinic-primary);
+    color: var(--clinic-accent);
     cursor: pointer;
     z-index: 1050;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 4px 12px rgba(20, 33, 61, 0.18);
+    transition: background-color 0.2s ease;
 }
+
+    .assistant-toggle svg {
+        width: 29px;
+        height: 29px;
+    }
+
+    .assistant-toggle:hover {
+        background-color: var(--clinic-primary-dark);
+    }
+
+
+/* Asistan penceresi */
 
 .assistant-panel {
     position: fixed;
     right: 24px;
     bottom: 95px;
-    width: 370px;
-    height: 480px;
+    width: 390px;
+    height: 540px;
+    max-width: calc(100vw - 48px);
     max-height: calc(100dvh - 120px);
-    background-color: white;
-    border: 1px solid #ddd;
-    border-radius: 12px;
+    background-color: var(--clinic-white);
+    border: 1px solid var(--clinic-border);
+    border-radius: 10px;
     display: flex;
     flex-direction: column;
     overflow: hidden;
     z-index: 1050;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 6px 24px rgba(20, 33, 61, 0.15);
 }
 
     .assistant-panel[hidden] {
         display: none;
     }
 
+
+/* Pencere başlığı */
+
 .assistant-header {
-    background-color: #176b87;
+    background-color: var(--clinic-primary);
+    border-bottom: 3px solid var(--clinic-accent);
     color: white;
-    padding: 14px;
+    padding: 12px 14px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
     font-weight: 600;
 }
 
-    .assistant-header button {
-        border: none;
-        background: transparent;
-        color: white;
-        font-size: 22px;
-        cursor: pointer;
-        margin-left: 8px;
+.assistant-header-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 15px;
+}
+
+    .assistant-header-title svg {
+        width: 23px;
+        height: 23px;
+        color: var(--clinic-accent);
+        flex-shrink: 0;
     }
+
+.assistant-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.assistant-header button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 32px;
+    padding: 5px;
+    border: none;
+    border-radius: 5px;
+    background-color: transparent;
+    color: white;
+    cursor: pointer;
+}
+
+    .assistant-header button svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .assistant-header button:hover {
+        background-color: rgba(255, 255, 255, 0.12);
+        color: var(--clinic-accent);
+    }
+
+    .assistant-header button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+
+/* Sohbet mesajları */
 
 .assistant-messages {
     flex: 1;
@@ -62,126 +129,174 @@
     flex-direction: column;
     gap: 12px;
     padding: 15px;
-    background-color: #f8f9fa;
+    background-color: var(--clinic-background);
+    scrollbar-width: thin;
+    scrollbar-color: #b8afa1 transparent;
 }
 
 .assistant-message {
-    padding: 10px 14px;
-    border-radius: 10px;
+    padding: 12px 14px;
+    border-radius: 8px;
     max-width: 90%;
     font-size: 14px;
+    line-height: 1.6;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
+    flex-shrink: 0;
 }
 
 .assistant-bot {
     align-self: flex-start;
-    background-color: #e9ecef;
-    color: #212529;
+    background-color: var(--clinic-primary-light);
+    color: var(--clinic-text);
+    border-bottom-left-radius: 2px;
 }
 
 .assistant-user {
     align-self: flex-end;
-    background-color: #176b87;
+    background-color: var(--clinic-primary);
     color: white;
+    border-bottom-right-radius: 2px;
 }
+
+
+/* Mesaj gönderme alanı */
 
 .assistant-form {
     display: flex;
     gap: 8px;
     padding: 12px;
-    border-top: 1px solid #ddd;
+    border-top: 1px solid var(--clinic-border);
+    background-color: var(--clinic-white);
 }
 
     .assistant-form input {
         flex: 1;
         min-width: 0;
-        padding: 8px;
-        border: 1px solid #ccc;
+        padding: 10px 12px;
+        border: 1px solid var(--clinic-border);
         border-radius: 6px;
+        color: var(--clinic-text);
+        font-size: 14px;
+        outline: none;
     }
 
+        .assistant-form input:focus {
+            border-color: var(--clinic-primary);
+            box-shadow: 0 0 0 2px rgba(30, 58, 95, 0.1);
+        }
+
     .assistant-form button {
-        background-color: #176b87;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--clinic-primary);
         color: white;
         border: none;
+        border-bottom: 3px solid var(--clinic-accent);
         border-radius: 6px;
-        padding: 8px 12px;
+        padding: 10px 14px;
+        cursor: pointer;
     }
+
+        .assistant-form button svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .assistant-form button:hover {
+            background-color: var(--clinic-primary-dark);
+        }
 
         .assistant-form button:disabled {
             opacity: 0.6;
             cursor: not-allowed;
         }
 
+
+/* Bilgilendirme yazısı */
+
 .assistant-disclaimer {
     text-align: center;
-    color: #6c757d;
+    color: var(--clinic-muted);
     font-size: 11px;
-    padding: 0 8px 8px;
+    padding: 0 8px 10px;
 }
 
-@media (max-width: 480px) {
-    .assistant-panel {
-        right: 12px;
-        width: calc(100% - 24px);
-    }
 
-    .assistant-toggle {
-        right: 12px;
-    }
-}
+/* Müsait randevu saatleri */
 
 .assistant-slots {
-    background-color: #e9ecef;
-    border-radius: 10px;
-    padding: 12px;
+    background-color: var(--clinic-primary-light);
+    color: var(--clinic-text);
+    border-radius: 8px;
+    padding: 14px;
     width: 100%;
+    flex-shrink: 0;
 }
 
 .assistant-slot-title {
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
 }
 
 .assistant-slot-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
-    margin-bottom: 12px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 16px;
 }
+
+    .assistant-slot-grid:last-child {
+        margin-bottom: 0;
+    }
 
 .assistant-slot-button {
     background-color: white;
-    color: #176b87;
-    border: 1px solid #176b87;
+    color: var(--clinic-primary);
+    border: 1px solid var(--clinic-primary);
+    border-bottom: 3px solid var(--clinic-accent);
     border-radius: 6px;
-    padding: 7px 4px;
+    padding: 8px 4px;
     font-size: 13px;
+    font-weight: 500;
     cursor: pointer;
-    transition: background-color 0.2s;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-    .assistant-slot-button:hover {
-        background-color: #176b87;
+    .assistant-slot-button:hover,
+    .assistant-slot-button.selected {
+        background-color: var(--clinic-primary);
         color: white;
     }
 
+    .assistant-slot-button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+
+/* Büyütülmüş sohbet penceresi */
+
 .assistant-panel.assistant-expanded {
-    width: 750px;
-    height: 720px;
+    width: 780px;
+    height: 740px;
     max-width: calc(100vw - 48px);
     max-height: calc(100dvh - 120px);
 }
 
 .assistant-expanded .assistant-slot-grid {
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
 }
 
 .assistant-expanded .assistant-message {
     font-size: 15px;
 }
+
+
+/* Mobil uyumluluk */
 
 @media (max-width: 768px) {
     .assistant-panel.assistant-expanded {
@@ -191,6 +306,91 @@
     }
 
     .assistant-expanded .assistant-slot-grid {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .assistant-panel,
+    .assistant-panel.assistant-expanded {
+        right: 12px;
+        bottom: 82px;
+        width: calc(100% - 24px);
+        max-width: calc(100% - 24px);
+        max-height: calc(100dvh - 96px);
+    }
+
+    .assistant-toggle {
+        right: 12px;
+        bottom: 16px;
+        width: 54px;
+        height: 54px;
+    }
+
+    .assistant-header-title {
+        font-size: 13px;
+    }
+
+    .assistant-header-actions {
+        gap: 0;
+    }
+
+    .assistant-messages {
+        padding: 10px;
+    }
+}
+
+/* Markdown biçimlendirmesi */
+
+.assistant-bot strong {
+    font-weight: 700;
+    color: var(--clinic-primary-dark);
+}
+
+.assistant-bot em {
+    font-style: italic;
+}
+
+
+/* Yanıt hazırlanıyor animasyonu */
+
+.assistant-loading {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 16px 20px;
+}
+
+    .assistant-loading span {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: var(--clinic-primary);
+        animation: assistantTyping 1.2s infinite ease-in-out;
+    }
+
+        .assistant-loading span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .assistant-loading span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+@keyframes assistantTyping {
+    0%, 60%, 100% {
+        transform: translateY(0);
+        opacity: 0.35;
+    }
+
+    30% {
+        transform: translateY(-5px);
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .assistant-loading span {
+        animation: none;
     }
 }

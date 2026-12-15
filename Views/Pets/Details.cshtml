@@ -1,70 +1,115 @@
 ﻿@model VeterinaryClinic.Models.Pet
-@using VeterinaryClinic.Models
 
 @{
     ViewData["Title"] = "Evcil Hayvan Detayları";
+
+    var iconName = Model.Species.Trim().ToLower(
+        System.Globalization.CultureInfo.GetCultureInfo("tr-TR"))
+        switch
+    {
+        "kedi" => "cat",
+        "köpek" => "dog",
+        "kuş" => "bird",
+        "balık" => "fish",
+        "tavşan" => "rabbit",
+        _ => "heart"
+    };
 }
 
-<div class="container mt-4">
+<div class="pet-details-page">
 
-    <h1>@Model.Name</h1>
-    <hr />
+    <h1 class="page-heading">Evcil Hayvan Detayları</h1>
 
-    <div class="card shadow-sm mb-4">
+    <div class="pet-card mb-4">
 
-        <div class="card-header">
-            <h5 class="mb-0">Genel Bilgiler</h5>
-        </div>
+        <div class="pet-card-header">
 
-        <div class="card-body">
+            <i data-lucide="@iconName" aria-hidden="true"></i>
 
-            <dl class="row mb-0">
-
-                <dt class="col-sm-3">Hayvan Adı</dt>
-                <dd class="col-sm-9">@Model.Name</dd>
-
-                <dt class="col-sm-3">Tür</dt>
-                <dd class="col-sm-9">@Model.Species</dd>
-
-                <dt class="col-sm-3">Irk</dt>
-                <dd class="col-sm-9">@Model.Breed</dd>
-
-                <dt class="col-sm-3">Doğum Tarihi</dt>
-                <dd class="col-sm-9">
-                    @Model.BirthDate.ToString("dd.MM.yyyy")
-                </dd>
-
-                <dt class="col-sm-3">Kilo</dt>
-                <dd class="col-sm-9">
-                    @Model.Weight.ToString("0.##") kg
-                </dd>
-
-            </dl>
+            <div>
+                <h3>@Model.Name</h3>
+                <span>@Model.Species</span>
+            </div>
 
         </div>
+
+        <div class="pet-card-body">
+
+            <div class="row g-3">
+
+                <div class="col-md-4">
+                    <div class="pet-detail-item">
+                        <span>Irk</span>
+                        <strong>@Model.Breed</strong>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="pet-detail-item">
+                        <span>Doğum Tarihi</span>
+                        <strong>
+                            @Model.BirthDate.ToString("dd.MM.yyyy")
+                        </strong>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="pet-detail-item">
+                        <span>Kilo</span>
+                        <strong>
+                            @Model.Weight.ToString("0.##") kg
+                        </strong>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="pet-detail-actions">
+
+                <a asp-action="Edit"
+                   asp-route-id="@Model.Id"
+                   class="btn btn-outline-primary">
+
+                    <i class="bi bi-pencil"></i>
+                    Bilgileri Düzenle
+
+                </a>
+
+            </div>
+
+        </div>
+
     </div>
 
-    <div class="card shadow-sm mb-4">
+
+    <div class="card mb-4">
 
         <div class="card-header">
-            <h5 class="mb-0">Aşı Geçmişi</h5>
+
+            <h5 class="mb-0">
+                <i data-lucide="syringe"
+                   class="pet-section-icon"></i>
+
+                Aşı Geçmişi
+            </h5>
+
         </div>
 
         <div class="card-body">
 
             @if (!Model.Vaccinations.Any())
             {
-                <p class="text-muted mb-0">
+                <div class="pet-history-empty">
                     Henüz aşı kaydı bulunmamaktadır.
-                </p>
+                </div>
             }
             else
             {
                 <div class="table-responsive">
 
-                    <table class="table table-bordered table-hover align-middle mb-0">
+                    <table class="table table-hover align-middle mb-0">
 
-                        <thead class="table-light">
+                        <thead>
                             <tr>
                                 <th>Aşı Adı</th>
                                 <th>Aşı Tarihi</th>
@@ -81,11 +126,11 @@
                                 <tr>
                                     <td>@vaccination.VaccineName</td>
 
-                                    <td>
+                                    <td class="text-nowrap">
                                         @vaccination.VaccinationDate.ToString("dd.MM.yyyy")
                                     </td>
 
-                                    <td>
+                                    <td class="text-nowrap">
                                         @(vaccination.NextDoseDate?.ToString("dd.MM.yyyy") ?? "-")
                                     </td>
 
@@ -103,29 +148,38 @@
             }
 
         </div>
+
     </div>
 
-    <div class="card shadow-sm mb-4">
+
+    <div class="card mb-4">
 
         <div class="card-header">
-            <h5 class="mb-0">Muayene Geçmişi</h5>
+
+            <h5 class="mb-0">
+                <i data-lucide="clipboard-list"
+                   class="pet-section-icon"></i>
+
+                Muayene Geçmişi
+            </h5>
+
         </div>
 
         <div class="card-body">
 
             @if (!Model.Appointments.Any())
             {
-                <p class="text-muted mb-0">
+                <div class="pet-history-empty">
                     Henüz tamamlanmış muayene bulunmamaktadır.
-                </p>
+                </div>
             }
             else
             {
                 <div class="table-responsive">
 
-                    <table class="table table-bordered table-hover align-middle mb-0">
+                    <table class="table table-hover align-middle mb-0">
 
-                        <thead class="table-light">
+                        <thead>
                             <tr>
                                 <th>Muayene Tarihi</th>
                                 <th>Veteriner</th>
@@ -141,7 +195,7 @@
                             {
                                 <tr>
 
-                                    <td>
+                                    <td class="text-nowrap">
                                         @appointment.AppointmentDate.ToString("dd.MM.yyyy HH:mm")
                                     </td>
 
@@ -152,8 +206,7 @@
 
                                     <td>@appointment.Service.Name</td>
 
-                                    <td class="text-break align-top"
-                                        style="white-space: pre-line;">
+                                    <td class="text-break align-top pet-examination-notes">
                                         @(appointment.ExaminationNotes?.Trim() ?? "-")
                                     </td>
 
@@ -168,17 +221,16 @@
             }
 
         </div>
+
     </div>
 
-    <a asp-action="Edit"
-       asp-route-id="@Model.Id"
-       class="btn btn-warning">
-        Bilgileri Düzenle
-    </a>
 
     <a asp-action="Index"
        class="btn btn-secondary">
+
+        <i class="bi bi-arrow-left"></i>
         Evcil Hayvanlarıma Dön
+
     </a>
 
 </div>

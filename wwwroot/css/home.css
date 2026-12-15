@@ -1,0 +1,353 @@
+﻿/* Karşılama alanı */
+
+.home-hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+    padding: 35px 0 60px;
+}
+
+.home-eyebrow {
+    display: block;
+    color: var(--clinic-primary);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.home-hero h1 {
+    font-size: clamp(32px, 3.5vw, 52px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+    margin-bottom: 24px;
+}
+
+.home-hero-content p {
+    font-size: 18px;
+    color: var(--clinic-muted);
+    line-height: 1.8;
+    max-width: 520px;
+    margin-bottom: 30px;
+}
+
+.home-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+    .home-hero-actions .btn {
+        padding: 12px 22px;
+    }
+
+    .home-hero-actions i {
+        margin-left: 8px;
+    }
+
+.home-hero-image img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+
+/* Ortak bölüm tasarımı */
+
+.home-section {
+    padding: 45px 0;
+    border-top: 1px solid var(--clinic-border);
+    scroll-margin-top: 25px;
+}
+
+.home-section-heading {
+    margin-bottom: 28px;
+}
+
+.home-section h2,
+.home-assistant-section h2 {
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+.home-section-heading p {
+    color: var(--clinic-muted);
+    margin-bottom: 0;
+}
+
+
+/* Hizmetler */
+
+.home-service {
+    background-color: white;
+    border: 1px solid var(--clinic-border);
+    border-radius: 8px;
+    padding: 24px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.2s ease;
+}
+
+    .home-service:hover {
+        border-color: var(--clinic-primary);
+    }
+
+    .home-service h3 {
+        font-size: 21px;
+        margin-bottom: 12px;
+    }
+
+    .home-service p {
+        font-size: 15px;
+        color: var(--clinic-muted);
+        flex-grow: 1;
+        margin-bottom: 24px;
+    }
+
+.home-service-details {
+    border-top: 1px solid var(--clinic-border);
+    padding-top: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+    .home-service-details span {
+        color: var(--clinic-muted);
+        font-size: 14px;
+    }
+
+    .home-service-details strong {
+        color: var(--clinic-primary);
+        font-size: 19px;
+        font-weight: 600;
+    }
+
+
+/* Yapay zekâ asistanı tanıtımı */
+
+.home-assistant-section {
+    background-color: #eaf5f2;
+    border-left: 4px solid var(--clinic-primary);
+    border-radius: 8px;
+    padding: 32px 36px;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    margin: 25px 0 45px;
+}
+
+.home-assistant-icon {
+    color: var(--clinic-primary);
+    font-size: 48px;
+    flex-shrink: 0;
+}
+
+.home-assistant-section h2 {
+    color: var(--clinic-primary-dark);
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.home-assistant-section p {
+    color: var(--clinic-text);
+    margin-bottom: 14px;
+    max-width: 850px;
+}
+
+.home-assistant-section small {
+    color: var(--clinic-primary-dark);
+}
+
+
+/* İletişim bilgileri */
+
+.home-contact-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 20px 0;
+    color: var(--clinic-muted);
+    overflow-wrap: anywhere;
+}
+
+    .home-contact-item i {
+        color: var(--clinic-primary);
+        font-size: 20px;
+        flex-shrink: 0;
+    }
+
+    .home-contact-item a {
+        text-decoration: none;
+    }
+
+        .home-contact-item a:hover {
+            text-decoration: underline;
+        }
+
+
+/* Çalışma saatleri */
+
+.home-working-hours {
+    margin-top: 22px;
+}
+
+.home-working-hour {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--clinic-border);
+}
+
+    .home-working-hour:last-child {
+        border-bottom: none;
+    }
+
+
+/* Mobil uyumluluk */
+
+@media (max-width: 991.98px) {
+    .home-hero {
+        gap: 30px;
+    }
+
+    .home-hero-image img {
+        height: 340px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .home-hero {
+        grid-template-columns: 1fr;
+        padding: 15px 0 35px;
+    }
+
+    .home-hero-image img {
+        height: 280px;
+    }
+
+    .home-hero-content p {
+        font-size: 16px;
+    }
+
+    .home-section {
+        padding: 30px 0;
+    }
+
+    .home-assistant-section {
+        padding: 24px;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .home-assistant-icon {
+        font-size: 30px;
+    }
+
+    .home-section h2 {
+        font-size: 26px;
+    }
+}
+
+.home-hero {
+    background: linear-gradient( 135deg, #d5ede7 0%, #f0f7f4 100% );
+    border-radius: 12px;
+    padding: 45px;
+    margin-bottom: 35px;
+}
+
+.home-assistant-section {
+    background-color: #d4eae3;
+}
+
+@media (max-width: 767.98px) {
+    .home-hero {
+        padding: 24px;
+    }
+}
+
+.home-hero {
+    background: #a8d5c8;
+    border: 1px solid #96c8b9;
+}
+
+.home-hero-content p {
+    color: #334155;
+}
+
+.home-hero {
+    background: #e8dcc8;
+    border: 1px solid #d8cebe;
+}
+
+    .home-hero h1 {
+        color: #14213d;
+    }
+
+.home-hero-content p {
+    color: #475569;
+}
+
+.home-hero-actions .btn-primary {
+    background-color: #e09f3e;
+    border-color: #e09f3e;
+    color: #14213d;
+}
+
+    .home-hero-actions .btn-primary:hover {
+        background-color: #cc8b2c;
+        border-color: #cc8b2c;
+        color: #14213d;
+    }
+
+.home-service {
+    background-color: #ffffff;
+    border-color: #d8cebe;
+}
+
+.home-assistant-section {
+    background-color: #1e3a5f;
+    border-left-color: #e09f3e;
+}
+
+    .home-assistant-section h2 {
+        color: #ffffff;
+    }
+
+    .home-assistant-section p,
+    .home-assistant-section small {
+        color: #f5efe6;
+    }
+
+.home-assistant-icon {
+    color: #e09f3e;
+}
+
+.home-assistant-section .btn-primary {
+    background-color: #e09f3e;
+    border-color: #e09f3e;
+    color: #14213d;
+}
+
+.home-hero-actions .btn-primary,
+.home-assistant-section .btn-primary {
+    background-color: var(--clinic-primary);
+    border-color: var(--clinic-primary);
+    color: white;
+}
+
+    .home-hero-actions .btn-primary:hover,
+    .home-assistant-section .btn-primary:hover {
+        background-color: var(--clinic-primary-dark);
+        border-color: var(--clinic-primary-dark);
+        color: white;
+    }

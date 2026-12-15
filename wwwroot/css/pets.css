@@ -1,0 +1,214 @@
+﻿/* Evcil hayvan ekleme butonu */
+
+.pet-page-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 24px;
+}
+
+
+/* Evcil hayvan kartları */
+
+.pet-card {
+    height: 100%;
+    background-color: var(--clinic-white);
+    border: 1px solid var(--clinic-border);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.2s ease;
+}
+
+    .pet-card:hover {
+        border-color: var(--clinic-primary);
+    }
+
+
+/* Kart başlığı */
+
+.pet-card-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    background-color: var(--clinic-primary);
+    border-bottom: 3px solid var(--clinic-accent);
+}
+
+    .pet-card-header > i {
+        font-size: 32px;
+        color: var(--clinic-accent);
+    }
+
+    .pet-card-header h3 {
+        color: white;
+        font-size: 22px;
+        font-weight: 600;
+        margin-bottom: 2px;
+        overflow-wrap: anywhere;
+    }
+
+    .pet-card-header span {
+        color: var(--clinic-primary-light);
+        font-size: 14px;
+    }
+
+
+/* Hayvan bilgileri */
+
+.pet-card-body {
+    padding: 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.pet-info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--clinic-border);
+}
+
+    .pet-info-row span {
+        color: var(--clinic-muted);
+        font-size: 14px;
+    }
+
+    .pet-info-row strong {
+        color: var(--clinic-text);
+        font-size: 14px;
+        font-weight: 500;
+        text-align: right;
+        overflow-wrap: anywhere;
+        min-width: 0;
+    }
+
+
+/* Kart işlem butonları */
+
+.pet-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 20px;
+    margin-top: auto;
+}
+
+    .pet-card-actions .btn {
+        flex: 1;
+        padding: 8px 10px;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+
+    .pet-card-actions i {
+        margin-right: 3px;
+    }
+
+
+/* Kayıtlı hayvan bulunmadığında */
+
+.pet-empty-state {
+    background-color: var(--clinic-white);
+    border: 1px solid var(--clinic-border);
+    border-radius: 8px;
+    padding: 40px 24px;
+    text-align: center;
+}
+
+    .pet-empty-state > i {
+        color: var(--clinic-primary);
+        font-size: 40px;
+    }
+
+    .pet-empty-state h3 {
+        font-size: 20px;
+        margin-top: 16px;
+    }
+
+    .pet-empty-state p {
+        color: var(--clinic-muted);
+        margin-bottom: 0;
+    }
+
+.pet-card-header svg {
+    width: 36px;
+    height: 36px;
+    color: var(--clinic-accent);
+    stroke-width: 1.8px;
+    flex-shrink: 0;
+}
+
+/* Evcil hayvan detayları */
+
+.pet-detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px 16px;
+    border-left: 3px solid var(--clinic-accent);
+}
+
+    .pet-detail-item span {
+        color: var(--clinic-muted);
+        font-size: 14px;
+    }
+
+    .pet-detail-item strong {
+        color: var(--clinic-text);
+        font-size: 17px;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+    }
+
+.pet-detail-actions {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 18px;
+    margin-top: 20px;
+    border-top: 1px solid var(--clinic-border);
+}
+
+
+/* Sağlık geçmişi */
+
+.pet-details-page .card-header h5 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pet-section-icon {
+    width: 21px;
+    height: 21px;
+    color: var(--clinic-primary);
+    flex-shrink: 0;
+}
+
+.pet-history-empty {
+    color: var(--clinic-muted);
+    text-align: center;
+    padding: 16px 10px;
+    font-size: 14px;
+}
+
+.pet-examination-notes {
+    white-space: pre-line;
+}
+
+
+/* Mobil uyumluluk */
+
+@media (max-width: 767.98px) {
+    .pet-detail-item {
+        padding: 8px 12px;
+    }
+
+    .pet-detail-actions .btn {
+        width: 100%;
+    }
+}

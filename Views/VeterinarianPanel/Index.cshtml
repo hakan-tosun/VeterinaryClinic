@@ -2,79 +2,79 @@
     ViewData["Title"] = "Veteriner Paneli";
 }
 
-<div class="container mt-4">
+<div class="veterinarian-dashboard">
 
-    <h1>Veteriner Paneli</h1>
-
-    <p class="text-muted">
-        Profilinizi, çalışma saatlerinizi ve
-        randevularınızı yönetebilirsiniz.
-    </p>
-
-    <hr />
+    <div class="dashboard-heading">
+        <h1>Veteriner Paneli</h1>
+        <p>Profil, randevu ve hasta takip sistemi</p>
+    </div>
 
     <div class="row g-4">
 
-        <div class="col-md-4">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body">
+        <div class="col-md-6 col-lg-4">
+            <div class="management-card">
 
-                    <h5 class="card-title">Profilim</h5>
+                <i class="bi bi-person-vcard management-icon"></i>
 
-                    <p class="card-text">
-                        Kişisel bilgilerinizi, uzmanlık alanlarınızı
-                        ve sunduğunuz hizmetleri görüntüleyin.
-                    </p>
+                <h3>Profilim</h3>
 
-                    <a asp-action="Profile"
-                       class="btn btn-primary">
-                        Profilimi Görüntüle
-                    </a>
+                <p>
+                    Kişisel bilgilerinizi, uzmanlık alanlarınızı
+                    ve sunduğunuz hizmetleri görüntüleyin.
+                </p>
 
-                </div>
+                <a asp-action="Profile"
+                   class="btn btn-primary management-button">
+                    Profilimi Görüntüle
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
             </div>
         </div>
 
-        <div class="col-md-4">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body">
+        <div class="col-md-6 col-lg-4">
+            <div class="management-card">
 
-                    <h5 class="card-title">Müsaitlik Saatlerim</h5>
+                <i class="bi bi-calendar-week management-icon"></i>
 
-                    <p class="card-text">
-                        Randevu kabul edebileceğiniz
-                        günleri ve saatleri belirleyin.
-                    </p>
+                <h3>Müsaitlik Saatlerim</h3>
 
-                    <a asp-action="Availability"
-                       class="btn btn-primary">
-                        Müsaitliğimi Düzenle
-                    </a>
+                <p>
+                    Randevu kabul edebileceğiniz
+                    günleri ve saatleri belirleyin.
+                </p>
 
-                </div>
+                <a asp-action="Availability"
+                   class="btn btn-primary management-button">
+                    Müsaitliğimi Düzenle
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
             </div>
         </div>
 
-        <div class="col-md-4">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body">
+        <div class="col-md-6 col-lg-4">
+            <div class="management-card">
 
-                    <h5 class="card-title">Randevularım</h5>
+                <i class="bi bi-calendar-check management-icon"></i>
 
-                    <p class="card-text">
-                        Randevularınızı görüntüleyin,
-                        onaylayın ve muayene işlemlerini yönetin.
-                    </p>
+                <h3>Randevularım</h3>
 
-                    <a asp-controller="VeterinarianAppointments"
-                       asp-action="Index"
-                       class="btn btn-primary">
-                        Randevularımı Görüntüle
-                    </a>
+                <p>
+                    Randevularınızı görüntüleyin,
+                    onaylayın ve muayene işlemlerini yönetin.
+                </p>
 
-                </div>
+                <a asp-controller="VeterinarianAppointments"
+                   asp-action="Index"
+                   class="btn btn-primary management-button">
+                    Randevularımı Görüntüle
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
             </div>
         </div>
 
     </div>
+
 </div>

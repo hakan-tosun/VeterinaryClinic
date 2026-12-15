@@ -46,10 +46,20 @@ $(function () {
             : "Pencereyi büyüt";
 
         $(this)
-            .text(expanded ? "↙" : "⛶")
+            .empty()
+            .append(
+                $("<i>").attr(
+                    "data-lucide",
+                    expanded ? "minimize-2" : "maximize-2"
+                )
+            )
             .attr("title", label)
             .attr("aria-label", label)
             .attr("aria-pressed", expanded);
+
+        if (typeof lucide !== "undefined") {
+            lucide.createIcons();
+        }
 
         scrollToBottom();
     });
@@ -57,6 +67,52 @@ $(function () {
     // Sohbet ekranını en alta kaydır.
     function scrollToBottom() {
         messages.scrollTop(messages[0].scrollHeight);
+    }
+
+    // Asistan mesajlarını güvenli biçimde formatla.
+    function formatAssistantMessage(element, text) {
+
+        const lines = String(text).split(/\r?\n/);
+
+        lines.forEach(function (line, index) {
+
+            if (index > 0) {
+                element.append($("<br>"));
+            }
+
+            // Liste işaretlerini düzenle.
+            line = line.replace(/^\s*[-*]\s+/, "• ");
+
+            // Markdown başlıklarını kalın metne dönüştür.
+            line = line.replace(/^#{1,6}\s+(.+)$/, "**$1**");
+
+            const parts = line.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g);
+
+            parts.forEach(function (part) {
+
+                if (part.startsWith("**") &&
+                    part.endsWith("**") &&
+                    part.length > 4) {
+
+                    element.append(
+                        $("<strong>").text(part.slice(2, -2))
+                    );
+                }
+                else if (part.startsWith("*") &&
+                    part.endsWith("*") &&
+                    part.length > 2) {
+
+                    element.append(
+                        $("<em>").text(part.slice(1, -1))
+                    );
+                }
+                else {
+                    element.append(
+                        document.createTextNode(part)
+                    );
+                }
+            });
+        });
     }
 
     // Yeni mesajı sohbet ekranına ekle.
@@ -68,8 +124,14 @@ $(function () {
                 role === "user"
                     ? "assistant-user"
                     : "assistant-bot"
-            )
-            .text(text);
+            );
+
+        if (role === "user") {
+            message.text(text);
+        }
+        else {
+            formatAssistantMessage(message, text);
+        }
 
         messages.append(message);
 
@@ -135,6 +197,11 @@ $(function () {
                         return;
                     }
 
+                    messages.find(".assistant-slot-button")
+                        .removeClass("selected");
+
+                    button.addClass("selected");
+
                     const date = slot.startTime.substring(0, 10);
 
                     input.val(
@@ -164,6 +231,10 @@ $(function () {
 
         $("#assistantSend").prop("disabled", value);
         $("#assistantClear").prop("disabled", value);
+
+        messages.find(".assistant-slot-button")
+            .prop("disabled", value);
+
         input.prop("disabled", value);
     }
 
@@ -186,8 +257,18 @@ $(function () {
 
         input.val("");
 
-        const loadingMessage = addMessage(
-            "Yanıt hazırlanıyor...", "bot");
+        const loadingMessage = $("<div>")
+            .addClass(
+                "assistant-message assistant-bot assistant-loading"
+            )
+            .attr("aria-label", "Yanıt hazırlanıyor")
+            .append($("<span>"))
+            .append($("<span>"))
+            .append($("<span>"));
+
+        messages.append(loadingMessage);
+
+        scrollToBottom();
 
         setBusy(true);
 

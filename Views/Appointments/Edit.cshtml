@@ -4,13 +4,21 @@
     ViewData["Title"] = "Randevu Düzenle";
 }
 
-<div class="container mt-4">
+<div class="appointment-form-wrapper">
 
-    <h1>Randevu Düzenle</h1>
-    <hr />
+    <div class="appointment-form-card">
 
-    <div class="row">
-        <div class="col-md-6">
+        <div class="appointment-form-header">
+
+            <i class="bi bi-calendar-event"></i>
+
+            <h1>Randevu Düzenle</h1>
+
+            <p>Randevu bilgilerinizi güncelleyin.</p>
+
+        </div>
+
+        <div class="appointment-form-body">
 
             <form asp-action="Edit"
                   asp-route-id="@Model.Id"
@@ -22,6 +30,7 @@
                      class="text-danger"></div>
 
                 <div class="mb-3">
+
                     <label asp-for="PetId"
                            class="form-label">Evcil Hayvan</label>
 
@@ -33,9 +42,11 @@
 
                     <span asp-validation-for="PetId"
                           class="text-danger"></span>
+
                 </div>
 
                 <div class="mb-3">
+
                     <label asp-for="ServiceId"
                            class="form-label">Hizmet</label>
 
@@ -47,9 +58,11 @@
 
                     <span asp-validation-for="ServiceId"
                           class="text-danger"></span>
+
                 </div>
 
                 <div class="mb-3">
+
                     <label asp-for="VeterinarianId"
                            class="form-label">Veteriner</label>
 
@@ -61,48 +74,72 @@
 
                     <span asp-validation-for="VeterinarianId"
                           class="text-danger"></span>
+
                 </div>
 
-                <div class="mb-3">
-                    <label asp-for="Date"
-                           class="form-label">Randevu Tarihi</label>
+                <div class="row g-3 mb-3">
 
-                    <input asp-for="Date"
-                           asp-format="{0:yyyy-MM-dd}"
-                           type="date"
-                           min="@DateTime.Today.ToString("yyyy-MM-dd")"
-                           data-msg-min="Geçmiş bir tarih seçilemez."
-                           class="form-control" />
+                    <div class="col-sm-6">
 
-                    <span asp-validation-for="Date"
-                          class="text-danger"></span>
+                        <label asp-for="Date"
+                               class="form-label">Randevu Tarihi</label>
+
+                        <input asp-for="Date"
+                               asp-format="{0:yyyy-MM-dd}"
+                               type="date"
+                               min="@DateTime.Today.ToString("yyyy-MM-dd")"
+                               data-msg-min="Geçmiş bir tarih seçilemez."
+                               class="form-control" />
+
+                        <span asp-validation-for="Date"
+                              class="text-danger"></span>
+
+                    </div>
+
+                    <div class="col-sm-6">
+
+                        <label asp-for="Time"
+                               class="form-label">Randevu Saati</label>
+
+                        <input asp-for="Time"
+                               asp-format="{0:HH:mm}"
+                               type="time"
+                               class="form-control" />
+
+                        <span asp-validation-for="Time"
+                              class="text-danger"></span>
+
+                    </div>
+
                 </div>
 
-                <div class="mb-3">
-                    <label asp-for="Time"
-                           class="form-label">Randevu Saati</label>
+                <div class="appointment-form-actions">
 
-                    <input asp-for="Time"
-                           asp-format="{0:HH:mm}"
-                           type="time"
-                           class="form-control" />
+                    <button type="submit"
+                            class="btn btn-primary w-100">
 
-                    <span asp-validation-for="Time"
-                          class="text-danger"></span>
+                        <i class="bi bi-check-lg"></i>
+                        Değişiklikleri Kaydet
+
+                    </button>
+
                 </div>
-
-                <button type="submit" class="btn btn-primary">
-                    Değişiklikleri Kaydet
-                </button>
-
-                <a asp-action="Index" class="btn btn-secondary">
-                    Geri Dön
-                </a>
 
             </form>
 
+            <div class="appointment-form-back">
+
+                <a asp-action="Index">
+                    <i class="bi bi-arrow-left"></i>
+                    Randevularıma Dön
+                </a>
+
+            </div>
+
         </div>
+
     </div>
+
 </div>
 
 @section Scripts {

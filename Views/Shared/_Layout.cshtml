@@ -1,95 +1,222 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+﻿@{
+    var currentController =
+        ViewContext.RouteData.Values["controller"]?.ToString();
+
+    var currentArea =
+        ViewContext.RouteData.Values["area"]?.ToString();
+
+    var hideNavigation = ViewData["HideNavigation"] is true;
+}
+
+<!DOCTYPE html>
+<html lang="tr">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <title>@ViewData["Title"] - VeterinaryClinic</title>
+
     <script type="importmap"></script>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/VeterinaryClinic.styles.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/css/assistant.css" asp-append-version="true" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/VeterinaryClinic.styles.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/assistant.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/theme.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/home.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/auth.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+      href="~/css/dashboard.css"
+      asp-append-version="true" />
+
+      <link rel="stylesheet"
+      href="~/css/pets.css"
+      asp-append-version="true" />
+
+      <link rel="stylesheet"
+      href="~/css/appointments.css"
+      asp-append-version="true" />
+
 </head>
-<body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">VeterinaryClinic</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
+
+<body class="clinic-body @(hideNavigation ? "auth-page" : "")">
+
+    @if (!hideNavigation)
+    {<header class="clinic-header">
+        <nav class="navbar navbar-expand-lg clinic-navbar">
+            <div class="container">
+
+                <a class="clinic-brand"
+                   asp-area=""
+                   asp-controller="Home"
+                   asp-action="Index">
+
+                    <span class="clinic-brand-icon">
+                        <i class="bi bi-heart-pulse-fill"></i>
+                    </span>
+
+                    <span class="clinic-brand-text">
+                        <strong>VeterinaryClinic</strong>
+                        <small>Veteriner Kliniği</small>
+                    </span>
+                </a>
+
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#clinicNavigation"
+                        aria-controls="clinicNavigation"
+                        aria-expanded="false"
+                        aria-label="Menüyü aç">
+
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
+
+                <div class="collapse navbar-collapse"
+                     id="clinicNavigation">
+
+                    <ul class="navbar-nav mx-auto clinic-nav-links">
+
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                            <a class="nav-link @(currentController == "Home" && string.IsNullOrEmpty(currentArea) ? "active" : "")"
+                               asp-area=""
+                               asp-controller="Home"
+                               asp-action="Index">
+
+                                <i class="bi bi-house-door"></i>
+                                Ana Sayfa
+                            </a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
+
                         @if (User.IsInRole("Admin"))
                         {
                             <li class="nav-item">
-                                <a class="nav-link text-dark"
+                                <a class="nav-link @(currentController == "Admin" ? "active" : "")"
+                                   asp-area=""
                                    asp-controller="Admin"
                                    asp-action="Index">
+
+                                    <i class="bi bi-grid"></i>
                                     Admin Paneli
                                 </a>
                             </li>
                         }
+
                         @if (User.IsInRole("Member"))
                         {
                             <li class="nav-item">
-                                <a class="nav-link text-dark"
+                                <a class="nav-link @(currentController == "Pets" ? "active" : "")"
+                                   asp-area=""
                                    asp-controller="Pets"
                                    asp-action="Index">
+
+                                    <i class="bi bi-heart"></i>
                                     Evcil Hayvanlarım
                                 </a>
                             </li>
 
                             <li class="nav-item">
-                                <a class="nav-link text-dark"
+                                <a class="nav-link @(currentController == "Appointments" ? "active" : "")"
+                                   asp-area=""
                                    asp-controller="Appointments"
                                    asp-action="Index">
+
+                                    <i class="bi bi-calendar-check"></i>
                                     Randevularım
                                 </a>
                             </li>
                         }
+
                         @if (User.IsInRole("Veterinarian"))
                         {
                             <li class="nav-item">
-                                <a class="nav-link text-dark"
+                                <a class="nav-link @(currentController == "VeterinarianPanel" ? "active" : "")"
+                                   asp-area=""
                                    asp-controller="VeterinarianPanel"
                                    asp-action="Index">
+
+                                    <i class="bi bi-clipboard2-pulse"></i>
                                     Veteriner Paneli
                                 </a>
                             </li>
                         }
+
                     </ul>
+
                     <partial name="_LoginPartial" />
+
                 </div>
             </div>
         </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
+    </header>}
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - VeterinaryClinic - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-        </div>
-    </footer>
+    <main role="main" class="container clinic-main">
+        @RenderBody()
+    </main>
+
+    @if (!hideNavigation)
+    {
+        <footer class="clinic-footer">
+            <div class="container">
+
+                <div class="clinic-footer-brand">
+                    <i class="bi bi-heart-pulse-fill"></i>
+                    VeterinaryClinic
+                </div>
+
+                <div class="clinic-footer-bottom">
+                    &copy; @DateTime.Now.Year VeterinaryClinic.
+                    Tüm hakları saklıdır.
+                </div>
+
+                </div>
+        </footer>
+    }
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <script src="~/js/site.js"
+            asp-append-version="true"></script>
+
     @await RenderSectionAsync("Scripts", required: false)
 
     <partial name="_Assistant" />
 
     <script src="~/js/assistant.js"
+            asp-append-version="true"></script>
+
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+    <script src="~/js/icons.js"
         asp-append-version="true"></script>
 
 </body>

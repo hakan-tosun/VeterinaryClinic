@@ -1,8 +1,244 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model VeterinaryClinic.ViewModels.HomeViewModel
+
+@{
+    ViewData["Title"] = "Ana Sayfa";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="home-hero">
+
+    <div class="home-hero-content">
+
+        <span class="home-eyebrow">
+            VETERINARYCLINIC
+        </span>
+
+        <h1>
+            Evcil dostlarınızın sağlığı
+            bizim önceliğimiz.
+        </h1>
+
+        <p>
+            Veteriner hizmetlerimizi keşfedin,
+            evcil hayvanlarınızın sağlık geçmişini
+            takip edin ve kolayca randevu oluşturun.
+        </p>
+
+        <div class="home-hero-actions">
+
+            @if (User.IsInRole("Member"))
+            {
+                <a asp-controller="Appointments"
+                   asp-action="Create"
+                   class="btn btn-primary">
+
+                    Randevu Al
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+            }
+            else if (User.Identity?.IsAuthenticated != true)
+            {
+                <a asp-area="Identity"
+                   asp-page="/Account/Login"
+                   class="btn btn-primary">
+
+                    Randevu Al
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+            }
+
+            <a href="#services"
+               class="btn btn-outline-primary">
+
+                Hizmetlerimiz
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="home-hero-image">
+
+        <img src="~/images/veterinary-hero.jpg"
+             alt="Evcil hayvan muayenesi yapan veteriner hekim" />
+
+    </div>
+
+</section>
+
+
+<section id="services" class="home-section">
+
+    <div class="home-section-heading">
+
+        <h2>Hizmetlerimiz</h2>
+
+        <p>
+            Evcil dostlarınızın ihtiyaçlarına yönelik
+            veteriner hizmetlerimiz.
+        </p>
+
+    </div>
+
+    <div class="row g-4">
+
+        @foreach (var service in Model.Services)
+        {
+            <div class="col-md-6 col-lg-4">
+
+                <article class="home-service">
+
+                    <h3>@service.Name</h3>
+
+                    <p>@service.Description</p>
+
+                    <div class="home-service-details">
+
+                        <span>
+                            <i class="bi bi-clock"></i>
+                            @service.DurationInMinutes dakika
+                        </span>
+
+                        <strong>
+                            @service.Price.ToString("N2") TL
+                        </strong>
+
+                    </div>
+
+                </article>
+
+            </div>
+        }
+
+    </div>
+
+</section>
+
+
+<section class="home-assistant-section">
+
+    <div class="home-assistant-icon">
+        <i class="bi bi-chat-dots"></i>
+    </div>
+
+    <div>
+
+        <h2>Akıllı Veteriner Asistanı</h2>
+
+        <p>
+            Evcil hayvanınızın aşı takvimini öğrenin,
+            müsait randevu saatlerini sorgulayın ve
+            yapay zekâ asistanımız ile randevu oluşturun.
+        </p>
+
+        @if (User.IsInRole("Member"))
+        {
+            <small>
+                Asistanımıza sağ alt köşedeki
+                sohbet simgesinden ulaşabilirsiniz.
+            </small>
+        }
+        else if (User.Identity?.IsAuthenticated != true)
+        {
+            <a asp-area="Identity"
+               asp-page="/Account/Register"
+               class="btn btn-primary">
+
+                Üye Ol
+
+            </a>
+        }
+
+    </div>
+
+</section>
+
+
+@if (Model.Clinic != null)
+{
+    <section class="home-section">
+
+        <div class="row g-5">
+
+            <div class="col-lg-6">
+
+                <h2>İletişim</h2>
+
+                <h5 class="mt-4">@Model.Clinic.Name</h5>
+
+                <div class="home-contact-item">
+                    <i class="bi bi-geo-alt"></i>
+                    <span>@Model.Clinic.Address</span>
+                </div>
+
+                <div class="home-contact-item">
+                    <i class="bi bi-telephone"></i>
+                    <a href="tel:@Model.Clinic.PhoneNumber">
+                        @Model.Clinic.PhoneNumber
+                    </a>
+                </div>
+
+                @if (!string.IsNullOrEmpty(Model.Clinic.Email))
+                {
+                    <div class="home-contact-item">
+                        <i class="bi bi-envelope"></i>
+                        <a href="mailto:@Model.Clinic.Email">
+                            @Model.Clinic.Email
+                        </a>
+                    </div>
+                }
+
+            </div>
+
+            <div class="col-lg-6">
+
+                <h2>Çalışma Saatleri</h2>
+
+                <div class="home-working-hours">
+
+                    @foreach (var hour in Model.WorkingHours)
+                    {
+                        <div class="home-working-hour">
+
+                            <span>
+                                @(hour.DayOfWeek switch
+                                {
+                                    DayOfWeek.Monday => "Pazartesi",
+                                    DayOfWeek.Tuesday => "Salı",
+                                    DayOfWeek.Wednesday => "Çarşamba",
+                                    DayOfWeek.Thursday => "Perşembe",
+                                    DayOfWeek.Friday => "Cuma",
+                                    DayOfWeek.Saturday => "Cumartesi",
+                                    DayOfWeek.Sunday => "Pazar",
+                                    _ => ""
+                                })
+                            </span>
+
+                            @if (hour.IsClosed)
+                            {
+                                <span class="text-danger">
+                                    Kapalı
+                                </span>
+                            }
+                            else
+                            {
+                                <span>
+                                    @hour.OpeningTime.ToString("HH:mm")
+                                    -
+                                    @hour.ClosingTime.ToString("HH:mm")
+                                </span>
+                            }
+
+                        </div>
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+}

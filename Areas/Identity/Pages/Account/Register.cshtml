@@ -1,78 +1,165 @@
 @page
 @model RegisterModel
+
 @{
-    ViewData["Title"] = "Register";
+    ViewData["Title"] = "Üye Ol";
+    ViewData["HideNavigation"] = true;
 }
 
-<h1>@ViewData["Title"]</h1>
+<div class="auth-wrapper">
 
-<div class="row">
-    <div class="col-md-4">
-        <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
-            <h2>Create a new account.</h2>
-            <hr />
-            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
-            <div class="form-floating mb-3">
-                <input asp-for="Input.FirstName" class="form-control" placeholder="Ad" />
-                <label asp-for="Input.FirstName"></label>
-                <span asp-validation-for="Input.FirstName" class="text-danger"></span>
+    <div class="auth-card auth-register-card">
+
+        <div class="auth-heading">
+            <i class="bi bi-heart-pulse-fill"></i>
+            <h1>Üye Ol</h1>
+            <p>Evcil dostlarınız için bir hesap oluşturun.</p>
+        </div>
+
+        <form id="registerForm"
+              asp-route-returnUrl="@Model.ReturnUrl"
+              method="post">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger"
+                 role="alert"></div>
+
+            <div class="row g-3 mb-3">
+
+                <div class="col-sm-6">
+                    <label asp-for="Input.FirstName"
+                           class="form-label">Ad</label>
+
+                    <input asp-for="Input.FirstName"
+                           class="form-control"
+                           autocomplete="given-name"
+                           placeholder="Adınız" />
+
+                    <span asp-validation-for="Input.FirstName"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="col-sm-6">
+                    <label asp-for="Input.LastName"
+                           class="form-label">Soyad</label>
+
+                    <input asp-for="Input.LastName"
+                           class="form-control"
+                           autocomplete="family-name"
+                           placeholder="Soyadınız" />
+
+                    <span asp-validation-for="Input.LastName"
+                          class="text-danger"></span>
+                </div>
+
             </div>
 
-            <div class="form-floating mb-3">
-                <input asp-for="Input.LastName" class="form-control" placeholder="Soyad" />
-                <label asp-for="Input.LastName"></label>
-                <span asp-validation-for="Input.LastName" class="text-danger"></span>
+            <div class="mb-3">
+                <label asp-for="Input.Email"
+                       class="form-label">E-posta</label>
+
+                <input asp-for="Input.Email"
+                       class="form-control"
+                       autocomplete="username"
+                       aria-required="true"
+                       placeholder="E-posta adresiniz" />
+
+                <span asp-validation-for="Input.Email"
+                      class="text-danger"></span>
             </div>
-            <div class="form-floating mb-3">
-                <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
-                <label asp-for="Input.Email">Email</label>
-                <span asp-validation-for="Input.Email" class="text-danger"></span>
+
+            <div class="mb-3">
+                <label asp-for="Input.Password"
+                       class="form-label">Şifre</label>
+
+                <div class="auth-password-field">
+
+                    <input asp-for="Input.Password"
+                           class="form-control"
+                           autocomplete="new-password"
+                           aria-required="true"
+                           placeholder="Şifreniz" />
+
+                    <button type="button"
+                            class="auth-password-toggle"
+                            aria-label="Şifreyi göster"
+                            aria-pressed="false">
+
+                        <i class="bi bi-eye"></i>
+
+                    </button>
+
+                </div>
+
+                <span asp-validation-for="Input.Password"
+                      class="text-danger"></span>
             </div>
-            <div class="form-floating mb-3">
-                <input asp-for="Input.Password" class="form-control" autocomplete="new-password" aria-required="true" placeholder="password" />
-                <label asp-for="Input.Password">Password</label>
-                <span asp-validation-for="Input.Password" class="text-danger"></span>
+
+            <div class="mb-4">
+                <label asp-for="Input.ConfirmPassword"
+                       class="form-label">Şifre Tekrar</label>
+
+                <div class="auth-password-field">
+
+                    <input asp-for="Input.ConfirmPassword"
+                           class="form-control"
+                           autocomplete="new-password"
+                           aria-required="true"
+                           placeholder="Şifrenizi tekrar giriniz" />
+
+                    <button type="button"
+                            class="auth-password-toggle"
+                            aria-label="Şifreyi göster"
+                            aria-pressed="false">
+
+                        <i class="bi bi-eye"></i>
+
+                    </button>
+
+                </div>
+
+                <span asp-validation-for="Input.ConfirmPassword"
+                      class="text-danger"></span>
             </div>
-            <div class="form-floating mb-3">
-                <input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="new-password" aria-required="true" placeholder="password" />
-                <label asp-for="Input.ConfirmPassword">Confirm Password</label>
-                <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
-            </div>
-            <button id="registerSubmit" type="submit" class="w-100 btn btn-lg btn-primary">Register</button>
+
+            <button id="registerSubmit"
+                    type="submit"
+                    class="w-100 btn btn-primary auth-submit">
+
+                <i class="bi bi-person-plus"></i>
+                Üye Ol
+
+            </button>
+
         </form>
+
+        <div class="auth-bottom">
+            Zaten hesabınız var mı?
+
+            <a asp-page="./Login"
+               asp-route-returnUrl="@Model.ReturnUrl">
+                Giriş Yap
+            </a>
+        </div>
+
+        <div class="auth-home-link">
+            <a asp-area=""
+               asp-controller="Home"
+               asp-action="Index">
+
+                <i class="bi bi-arrow-left"></i>
+                Ana Sayfaya Dön
+
+            </a>
+        </div>
+
     </div>
-    <div class="col-md-6 col-md-offset-2">
-        <section>
-            <h3>Use another service to register.</h3>
-            <hr />
-            @{
-                if ((Model.ExternalLogins?.Count ?? 0) == 0)
-                {
-                    <div>
-                        <p>
-                            There are no external authentication services configured. See this <a href="https://go.microsoft.com/fwlink/?LinkID=532715">article
-                            about setting up this ASP.NET application to support logging in via external services</a>.
-                        </p>
-                    </div>
-                }
-                else
-                {
-                    <form id="external-account" asp-page="./ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="form-horizontal">
-                        <div>
-                            <p>
-                                @foreach (var provider in Model.ExternalLogins!)
-                                {
-                                    <button type="submit" class="btn btn-primary" name="provider" value="@provider.Name" title="Log in using your @provider.DisplayName account">@provider.DisplayName</button>
-                                }
-                            </p>
-                        </div>
-                    </form>
-                }
-            }
-        </section>
-    </div>
+
 </div>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+
+    <script src="~/js/auth.js"
+            asp-append-version="true"></script>
 }

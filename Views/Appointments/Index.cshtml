@@ -8,18 +8,20 @@
         .GroupBy(a => new
         {
             a.PetId,
-            a.Pet.Name
+            a.Pet.Name,
+            a.Pet.Species
         })
         .OrderBy(g => g.Key.Name);
 }
 
-<div class="container mt-4">
+<div class="appointments-page">
 
-    <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="page-heading">Randevularım</h1>
 
-        <h1>Randevularım</h1>
+    <div class="appointment-page-actions">
 
         <a asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-plus-lg"></i>
             Yeni Randevu Al
         </a>
 
@@ -34,35 +36,64 @@
 
     @if (!Model.Any())
     {
-        <div class="alert alert-info">
-            Henüz kayıtlı randevunuz bulunmamaktadır.
+        <div class="pet-empty-state">
+
+            <i class="bi bi-calendar-check"></i>
+
+            <h3>Henüz kayıtlı randevunuz yok.</h3>
+
+            <p>
+                Evcil hayvanınız için yeni bir randevu
+                oluşturabilirsiniz.
+            </p>
+
         </div>
     }
     else
     {
         @foreach (var group in groupedAppointments)
         {
-            <div class="card shadow-sm mb-4">
+            var iconName = group.Key.Species.Trim().ToLower(
+                System.Globalization.CultureInfo.GetCultureInfo("tr-TR"))
+                switch
+            {
+                "kedi" => "cat",
+                "köpek" => "dog",
+                "kuş" => "bird",
+                "balık" => "fish",
+                "tavşan" => "rabbit",
+                _ => "heart"
+            };
 
-                <div class="card-header d-flex justify-content-between align-items-center">
+            <div class="appointment-group mb-4">
 
-                    <h5 class="mb-0">
-                        @group.Key.Name
-                    </h5>
+                <div class="appointment-group-header">
 
-                    <span class="text-muted">
+                    <div class="appointment-pet-info">
+
+                        <i data-lucide="@iconName"
+                           aria-hidden="true"></i>
+
+                        <div>
+                            <h3>@group.Key.Name</h3>
+                            <span>@group.Key.Species</span>
+                        </div>
+
+                    </div>
+
+                    <span class="appointment-count">
                         @group.Count() randevu kaydı
                     </span>
 
                 </div>
 
-                <div class="card-body">
+                <div class="appointment-group-body">
 
                     <div class="table-responsive">
 
-                        <table class="table table-bordered table-hover align-middle mb-0">
+                        <table class="table table-hover align-middle mb-0">
 
-                            <thead class="table-light">
+                            <thead>
                                 <tr>
                                     <th>Hizmet</th>
                                     <th>Veteriner</th>
@@ -76,25 +107,38 @@
 
                             <tbody>
 
-                                @foreach (var appointment in group.OrderBy(a => a.AppointmentDate))
+                                @foreach (var appointment in group
+                                    .OrderBy(a => a.AppointmentDate))
                                 {
                                     <tr>
-                                        <td>@appointment.Service.Name</td>
+
+                                        <td>
+                                            @appointment.Service.Name
+                                        </td>
 
                                         <td>
                                             @appointment.Veterinarian.FirstName
                                             @appointment.Veterinarian.LastName
                                         </td>
 
-                                        <td>
-                                            @appointment.AppointmentDate.ToString("dd.MM.yyyy HH:mm")
+                                        <td class="text-nowrap">
+
+                                            <div class="appointment-date">
+                                                @appointment.AppointmentDate.ToString("dd.MM.yyyy")
+                                            </div>
+
+                                            <div class="appointment-time">
+                                                <i class="bi bi-clock"></i>
+                                                @appointment.AppointmentDate.ToString("HH:mm")
+                                            </div>
+
                                         </td>
 
-                                        <td>
+                                        <td class="text-nowrap">
                                             @appointment.DurationInMinutes dk.
                                         </td>
 
-                                        <td>
+                                        <td class="text-nowrap">
                                             @appointment.Price.ToString("N2") ₺
                                         </td>
 
@@ -102,31 +146,36 @@
                                             @switch (appointment.Status)
                                             {
                                                 case AppointmentStatus.Pending:
-                                                    <span class="badge bg-warning text-dark">
+                                                    <span class="appointment-status status-pending">
+                                                        <i class="bi bi-clock"></i>
                                                         Bekliyor
                                                     </span>
                                                     break;
 
                                                 case AppointmentStatus.Approved:
-                                                    <span class="badge bg-success">
+                                                    <span class="appointment-status status-approved">
+                                                        <i class="bi bi-check-circle"></i>
                                                         Onaylandı
                                                     </span>
                                                     break;
 
                                                 case AppointmentStatus.Rejected:
-                                                    <span class="badge bg-danger">
+                                                    <span class="appointment-status status-rejected">
+                                                        <i class="bi bi-x-circle"></i>
                                                         Reddedildi
                                                     </span>
                                                     break;
 
                                                 case AppointmentStatus.Completed:
-                                                    <span class="badge bg-primary">
+                                                    <span class="appointment-status status-completed">
+                                                        <i class="bi bi-check2-all"></i>
                                                         Tamamlandı
                                                     </span>
                                                     break;
 
                                                 case AppointmentStatus.Cancelled:
-                                                    <span class="badge bg-secondary">
+                                                    <span class="appointment-status status-cancelled">
+                                                        <i class="bi bi-slash-circle"></i>
                                                         İptal Edildi
                                                     </span>
                                                     break;
@@ -134,25 +183,32 @@
                                         </td>
 
                                         <td>
+
                                             @if (appointment.AppointmentDate >= DateTime.Now.AddHours(1) &&
-                                                 (appointment.Status == AppointmentStatus.Pending ||
-                                                  appointment.Status == AppointmentStatus.Approved))
+                                                (appointment.Status == AppointmentStatus.Pending ||
+                                                 appointment.Status == AppointmentStatus.Approved))
                                             {
-                                                <div class="d-flex gap-2">
+                                                <div class="appointment-actions">
 
                                                     @if (appointment.Status == AppointmentStatus.Pending)
                                                     {
                                                         <a asp-action="Edit"
                                                            asp-route-id="@appointment.Id"
-                                                           class="btn btn-warning btn-sm">
+                                                           class="btn btn-outline-primary btn-sm">
+
+                                                            <i class="bi bi-pencil"></i>
                                                             Düzenle
+
                                                         </a>
                                                     }
 
                                                     <a asp-action="Cancel"
                                                        asp-route-id="@appointment.Id"
-                                                       class="btn btn-danger btn-sm">
+                                                       class="btn btn-outline-danger btn-sm">
+
+                                                        <i class="bi bi-x-circle"></i>
                                                         İptal Et
+
                                                     </a>
 
                                                 </div>
@@ -161,6 +217,7 @@
                                             {
                                                 <span class="text-muted">-</span>
                                             }
+
                                         </td>
 
                                     </tr>

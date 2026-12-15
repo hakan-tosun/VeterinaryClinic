@@ -1,0 +1,260 @@
+﻿/* Giriş ve kayıt sayfalarının yerleşimi */
+
+.auth-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 0 45px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+    background-color: var(--clinic-white);
+    border: 1px solid var(--clinic-border);
+    border-top: 4px solid var(--clinic-primary);
+    border-bottom: 4px solid var(--clinic-accent);
+    border-radius: 12px;
+    padding: 32px;
+    box-shadow: 0 6px 20px rgba(20, 33, 61, 0.07);
+}
+
+.auth-register-card {
+    max-width: 500px;
+}
+
+
+/* Form başlığı */
+
+.auth-heading {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+    .auth-heading > i {
+        font-size: 42px;
+        color: var(--clinic-primary);
+    }
+
+    .auth-heading h1 {
+        font-size: 29px;
+        margin-top: 10px;
+        margin-bottom: 8px;
+        font-weight: 600;
+    }
+
+    .auth-heading p {
+        font-size: 14px;
+        color: var(--clinic-muted);
+        margin-bottom: 0;
+    }
+
+
+/* Form alanları */
+
+.auth-card .form-control {
+    min-height: 46px;
+    padding: 10px 14px;
+    font-size: 14px;
+}
+
+.auth-card .form-label {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.auth-card .form-check-label {
+    font-size: 14px;
+    color: var(--clinic-muted);
+}
+
+.auth-card .text-danger {
+    font-size: 13px;
+}
+
+.auth-card .validation-summary-valid {
+    display: none;
+}
+
+
+/* Şifre gösterme butonu */
+
+.auth-password-field {
+    position: relative;
+}
+
+    .auth-password-field .form-control {
+        padding-right: 48px;
+    }
+
+.auth-password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: var(--clinic-muted);
+    padding: 4px;
+    font-size: 19px;
+    cursor: pointer;
+}
+
+    .auth-password-toggle:hover {
+        color: var(--clinic-primary);
+    }
+
+
+/* Giriş ve kayıt butonları */
+
+.auth-submit {
+    padding: 11px 16px;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+    .auth-submit i {
+        margin-right: 5px;
+    }
+
+
+/* Form altındaki bağlantı */
+
+.auth-bottom {
+    border-top: 1px solid var(--clinic-border);
+    padding-top: 20px;
+    margin-top: 24px;
+    text-align: center;
+    color: var(--clinic-muted);
+    font-size: 14px;
+}
+
+    .auth-bottom a {
+        color: var(--clinic-primary);
+        text-decoration: none;
+        font-weight: 600;
+        margin-left: 4px;
+    }
+
+        .auth-bottom a:hover {
+            text-decoration: underline;
+        }
+
+
+/* Mobil uyumluluk */
+
+@media (max-width: 576px) {
+    .auth-wrapper {
+        padding: 10px 0 25px;
+    }
+
+    .auth-card {
+        padding: 24px;
+    }
+
+    .auth-heading h1 {
+        font-size: 26px;
+    }
+}
+
+/* Giriş ve kayıt sayfalarının ortalanması */
+
+.auth-page .clinic-main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100dvh;
+    padding-top: 16px;
+    padding-bottom: 16px;
+}
+
+.auth-wrapper {
+    width: 100%;
+    padding: 0;
+}
+
+.auth-card {
+    padding: 22px 28px;
+    max-width: 420px;
+}
+
+.auth-register-card {
+    max-width: 460px;
+}
+
+
+/* Başlık alanını küçültme */
+
+.auth-heading {
+    margin-bottom: 16px;
+}
+
+    .auth-heading > i {
+        font-size: 30px;
+        line-height: 1;
+    }
+
+    .auth-heading h1 {
+        font-size: 25px;
+        margin-top: 6px;
+        margin-bottom: 4px;
+    }
+
+    .auth-heading p {
+        font-size: 13px;
+    }
+
+
+/* Form boşluklarını azaltma */
+
+.auth-card .mb-3,
+.auth-card .mb-4 {
+    margin-bottom: 10px !important;
+}
+
+.auth-card .form-control {
+    min-height: 38px;
+    padding: 7px 12px;
+}
+
+.auth-password-field .form-control {
+    padding-right: 44px;
+}
+
+.auth-card .form-label {
+    margin-bottom: 4px;
+}
+
+.auth-submit {
+    padding: 8px 14px;
+}
+
+.auth-bottom {
+    margin-top: 14px;
+    padding-top: 12px;
+    font-size: 13px;
+}
+
+
+/* Ana sayfaya dönüş bağlantısı */
+
+.auth-home-link {
+    margin-top: 12px;
+    text-align: center;
+}
+
+    .auth-home-link a {
+        color: var(--clinic-primary);
+        font-size: 13px;
+        text-decoration: none;
+    }
+
+        .auth-home-link a:hover {
+            text-decoration: underline;
+        }
+
+@media (max-width: 576px) {
+    .auth-card {
+        padding: 20px;
+    }
+}

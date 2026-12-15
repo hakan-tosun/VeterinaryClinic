@@ -2,131 +2,126 @@
     ViewData["Title"] = "Admin Paneli";
 }
 
-<div class="container mt-4">
+<div class="admin-dashboard">
 
-    <h1>Admin Paneli</h1>
-    <p class="text-muted">Veteriner Kliniği Yönetim Sistemi</p>
-    <hr />
+    <div class="dashboard-heading">
+        <h1>Admin Paneli</h1>
+        <p>Veteriner Kliniği Yönetim Sistemi</p>
+    </div>
 
     <div class="row g-4">
 
-        <div class="col-md-6">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body">
+        <div class="col-md-6 col-lg-4">
+            <div class="management-card">
 
-                    <h4 class="card-title">Hizmet Yönetimi</h4>
+                <i class="bi bi-clipboard2-pulse management-icon"></i>
 
-                    <p class="card-text">
-                        Hizmetleri, ücretleri ve süreleri yönetin.
-                    </p>
+                <h3>Hizmet Yönetimi</h3>
 
-                    <a asp-controller="Services"
-                       asp-action="Index"
-                       class="btn btn-primary">
-                        Yönet
-                    </a>
+                <p>Hizmetleri, ücretleri ve süreleri yönetin.</p>
 
-                </div>
+                <a asp-controller="Services"
+                   asp-action="Index"
+                   class="btn btn-primary management-button">
+                    Yönet
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
             </div>
         </div>
 
-        <div class="col-md-6">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body">
+        <div class="col-md-6 col-lg-4">
+            <div class="management-card">
 
-                    <h4 class="card-title">Veteriner Yönetimi</h4>
+                <i class="bi bi-person-vcard management-icon"></i>
 
-                    <p class="card-text">
-                        Veterinerleri ve uzmanlık alanlarını yönetin.
-                    </p>
+                <h3>Veteriner Yönetimi</h3>
 
-                    <a asp-controller="Veterinarians"
-                       asp-action="Index"
-                       class="btn btn-primary">
-                        Yönet
-                    </a>
+                <p>Veterinerleri ve uzmanlık alanlarını yönetin.</p>
 
-                </div>
+                <a asp-controller="Veterinarians"
+                   asp-action="Index"
+                   class="btn btn-primary management-button">
+                    Yönet
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
             </div>
         </div>
 
-        <div class="col-md-6">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body">
+        <div class="col-md-6 col-lg-4">
+            <div class="management-card">
 
-                    <h4 class="card-title">Klinik Yönetimi</h4>
+                <i class="bi bi-hospital management-icon"></i>
 
-                    <p class="card-text">
-                        Klinik bilgilerini ve çalışma saatlerini yönetin.
-                    </p>
+                <h3>Klinik Yönetimi</h3>
 
-                    <a asp-controller="Clinics"
-                       asp-action="Index"
-                       class="btn btn-primary">
-                        Yönet
-                    </a>
+                <p>Klinik bilgilerini ve çalışma saatlerini yönetin.</p>
 
-                </div>
+                <a asp-controller="Clinics"
+                   asp-action="Index"
+                   class="btn btn-primary management-button">
+                    Yönet
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
             </div>
         </div>
 
-        <div class="col-md-6">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body">
+        <div class="col-md-6 col-lg-4">
+            <div class="management-card">
 
-                    <h4 class="card-title">Randevu Yönetimi</h4>
+                <i class="bi bi-calendar-check management-icon"></i>
 
-                    <p class="card-text">
-                        Tüm randevuları ve durumlarını görüntüleyin.
-                    </p>
+                <h3>Randevu Yönetimi</h3>
 
-                    <a asp-controller="AdminAppointments"
-                       asp-action="Index"
-                       class="btn btn-primary">
-                        Randevuları Görüntüle
-                    </a>
+                <p>Tüm randevuları ve durumlarını görüntüleyin.</p>
 
-                </div>
+                <a asp-controller="AdminAppointments"
+                   asp-action="Index"
+                   class="btn btn-primary management-button">
+                    Randevuları Görüntüle
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
             </div>
         </div>
 
-        <div class="col-md-6">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body">
+        <div class="col-md-6 col-lg-4">
+            <div class="management-card">
 
-                    <h4 class="card-title">Kullanıcı Yönetimi</h4>
+                <i class="bi bi-people management-icon"></i>
 
-                    <p class="card-text">
-                        Kullanıcıları görüntüleyin ve veteriner olarak atayın.
-                    </p>
+                <h3>Kullanıcı Yönetimi</h3>
 
-                    <a asp-controller="Users"
-                       asp-action="Index"
-                       class="btn btn-primary">
-                        Yönet
-                    </a>
+                <p>Kullanıcıları görüntüleyin ve veteriner olarak atayın.</p>
 
-                </div>
+                <a asp-controller="Users"
+                   asp-action="Index"
+                   class="btn btn-primary management-button">
+                    Yönet
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
             </div>
         </div>
 
-        <div class="col-md-6">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body">
+        <div class="col-md-6 col-lg-4">
+            <div class="management-card">
 
-                    <h4 class="card-title">Raporlar</h4>
+                <i class="bi bi-bar-chart-line management-icon"></i>
 
-                    <p class="card-text">
-                        Randevu sayılarını ve ciro bilgilerini görüntüleyin.
-                    </p>
+                <h3>Raporlar</h3>
 
-                    <a asp-controller="Reports"
-                       asp-action="Index"
-                       class="btn btn-primary">
-                        Raporları Görüntüle
-                    </a>
+                <p>Randevu sayılarını ve ciro bilgilerini görüntüleyin.</p>
 
-                </div>
+                <a asp-controller="Reports"
+                   asp-action="Index"
+                   class="btn btn-primary management-button">
+                    Raporları Görüntüle
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
             </div>
         </div>
 

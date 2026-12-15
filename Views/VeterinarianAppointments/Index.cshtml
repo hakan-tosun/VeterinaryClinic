@@ -13,7 +13,7 @@
 
     <div class="d-flex justify-content-between align-items-center mb-3">
 
-        <h1>Randevularım</h1>
+        <h1 class="page-heading">Randevularım</h1>
 
         <a asp-controller="VeterinarianPanel"
            asp-action="Index"
@@ -113,31 +113,36 @@
                                             @switch (appointment.Status)
                                             {
                                                 case AppointmentStatus.Pending:
-                                                    <span class="badge bg-warning text-dark">
+                                                    <span class="appointment-status status-pending">
+                                                        <i class="bi bi-clock"></i>
                                                         Bekliyor
                                                     </span>
                                                     break;
 
                                                 case AppointmentStatus.Approved:
-                                                    <span class="badge bg-success">
+                                                    <span class="appointment-status status-approved">
+                                                        <i class="bi bi-check-circle"></i>
                                                         Onaylandı
                                                     </span>
                                                     break;
 
                                                 case AppointmentStatus.Rejected:
-                                                    <span class="badge bg-danger">
+                                                    <span class="appointment-status status-rejected">
+                                                        <i class="bi bi-x-circle"></i>
                                                         Reddedildi
                                                     </span>
                                                     break;
 
                                                 case AppointmentStatus.Completed:
-                                                    <span class="badge bg-primary">
+                                                    <span class="appointment-status status-completed">
+                                                        <i class="bi bi-check2-all"></i>
                                                         Tamamlandı
                                                     </span>
                                                     break;
 
                                                 case AppointmentStatus.Cancelled:
-                                                    <span class="badge bg-secondary">
+                                                    <span class="appointment-status status-cancelled">
+                                                        <i class="bi bi-slash-circle"></i>
                                                         İptal Edildi
                                                     </span>
                                                     break;

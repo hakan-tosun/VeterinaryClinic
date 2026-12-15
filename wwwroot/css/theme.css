@@ -1,0 +1,893 @@
+﻿/* ==============================
+   1. Genel Renk Paleti
+   ============================== */
+
+:root {
+    --clinic-primary: #0f766e;
+    --clinic-primary-dark: #115e59;
+    --clinic-primary-light: #ccfbf1;
+    --clinic-background: #edf5f2;
+    --clinic-text: #1e293b;
+    --clinic-muted: #64748b;
+    --clinic-border: #e2e8f0;
+    --clinic-white: #ffffff;
+    --clinic-danger: #dc2626;
+    --clinic-radius: 12px;
+    --clinic-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+
+
+/* ==============================
+   2. Genel Sayfa Tasarımı
+   ============================== */
+
+body {
+    background-color: var(--clinic-background);
+    color: var(--clinic-text);
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--clinic-text);
+    font-weight: 600;
+}
+
+a {
+    color: var(--clinic-primary);
+    transition: color 0.2s ease;
+}
+
+    a:hover {
+        color: var(--clinic-primary-dark);
+    }
+
+.text-muted {
+    color: var(--clinic-muted) !important;
+}
+
+
+/* ==============================
+   3. Butonlar
+   ============================== */
+
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--clinic-primary);
+    --bs-btn-border-color: var(--clinic-primary);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--clinic-primary-dark);
+    --bs-btn-hover-border-color: var(--clinic-primary-dark);
+    --bs-btn-active-bg: var(--clinic-primary-dark);
+    --bs-btn-active-border-color: var(--clinic-primary-dark);
+    --bs-btn-disabled-bg: var(--clinic-primary);
+    --bs-btn-disabled-border-color: var(--clinic-primary);
+    --bs-btn-focus-shadow-rgb: 15, 118, 110;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--clinic-primary);
+    --bs-btn-border-color: var(--clinic-primary);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--clinic-primary);
+    --bs-btn-hover-border-color: var(--clinic-primary);
+    --bs-btn-active-bg: var(--clinic-primary-dark);
+    --bs-btn-active-border-color: var(--clinic-primary-dark);
+}
+
+.btn-danger {
+    --bs-btn-bg: #dc2626;
+    --bs-btn-border-color: #dc2626;
+    --bs-btn-hover-bg: #b91c1c;
+    --bs-btn-hover-border-color: #b91c1c;
+}
+
+
+/* ==============================
+   4. Kartlar
+   ============================== */
+
+.card {
+    background-color: var(--clinic-white);
+    border: 1px solid var(--clinic-border);
+    border-radius: var(--clinic-radius);
+    box-shadow: var(--clinic-shadow);
+}
+
+.card-header {
+    background-color: var(--clinic-white);
+    border-bottom: 1px solid var(--clinic-border);
+    font-weight: 600;
+    padding: 16px 20px;
+}
+
+.card-body {
+    padding: 20px;
+}
+
+
+/* ==============================
+   5. Form Elemanları
+   ============================== */
+
+.form-control,
+.form-select {
+    border: 1px solid var(--clinic-border);
+    border-radius: 8px;
+    min-height: 42px;
+    color: var(--clinic-text);
+}
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: var(--clinic-primary);
+        box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+    }
+
+.form-label {
+    font-weight: 500;
+    margin-bottom: 6px;
+}
+
+.form-check-input:checked {
+    background-color: var(--clinic-primary);
+    border-color: var(--clinic-primary);
+}
+
+.form-check-input:focus {
+    border-color: var(--clinic-primary);
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+}
+
+
+/* ==============================
+   6. Tablolar
+   ============================== */
+
+.table {
+    --bs-table-color: var(--clinic-text);
+    --bs-table-bg: var(--clinic-white);
+    --bs-table-border-color: var(--clinic-border);
+    vertical-align: middle;
+}
+
+    .table thead th {
+        background-color: #f1f5f9;
+        color: #475569;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 14px 12px;
+    }
+
+    .table tbody td {
+        padding: 14px 12px;
+    }
+
+
+/* ==============================
+   7. Diğer Bileşenler
+   ============================== */
+
+.alert {
+    border-radius: 10px;
+}
+
+.badge {
+    font-weight: 500;
+    padding: 7px 10px;
+    border-radius: 6px;
+}
+
+hr {
+    color: var(--clinic-border);
+    opacity: 1;
+}
+
+/* ==============================
+   8. Sayfa Yerleşimi
+   ============================== */
+
+body.clinic-body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+}
+
+.clinic-main {
+    flex: 1;
+    padding-top: 32px;
+    padding-bottom: 40px;
+}
+
+
+/* ==============================
+   9. Navigasyon Menüsü
+   ============================== */
+
+.clinic-header {
+    background-color: var(--clinic-white);
+    border-bottom: 1px solid var(--clinic-border);
+    box-shadow: var(--clinic-shadow);
+}
+
+.clinic-navbar {
+    padding: 16px 0;
+}
+
+.clinic-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.clinic-brand-icon {
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--clinic-primary);
+    color: white;
+    border-radius: 12px;
+    font-size: 25px;
+}
+
+.clinic-brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+}
+
+    .clinic-brand-text strong {
+        font-size: 19px;
+        color: var(--clinic-primary);
+    }
+
+    .clinic-brand-text small {
+        color: var(--clinic-muted);
+        font-size: 11px;
+        letter-spacing: 0.5px;
+    }
+
+.clinic-nav-links {
+    gap: 6px;
+}
+
+    .clinic-nav-links .nav-link {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 14px !important;
+        color: var(--clinic-text);
+        border-radius: 8px;
+        font-weight: 500;
+        white-space: nowrap;
+        transition: all 0.2s ease;
+    }
+
+        .clinic-nav-links .nav-link:hover,
+        .clinic-nav-links .nav-link.active {
+            background-color: var(--clinic-primary-light);
+            color: var(--clinic-primary-dark);
+        }
+
+        .clinic-nav-links .nav-link i {
+            font-size: 17px;
+        }
+
+
+/* ==============================
+   10. Kullanıcı Menüsü
+   ============================== */
+
+.clinic-account-menu {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.clinic-user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.clinic-user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--clinic-primary-light);
+    color: var(--clinic-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.clinic-user-info {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.4;
+}
+
+    .clinic-user-info small {
+        color: var(--clinic-muted);
+        font-size: 11px;
+    }
+
+    .clinic-user-info strong {
+        color: var(--clinic-text);
+        font-size: 14px;
+    }
+
+.clinic-logout-button {
+    color: var(--clinic-muted);
+    border: 1px solid var(--clinic-border);
+    background-color: white;
+    white-space: nowrap;
+    font-size: 13px;
+}
+
+    .clinic-logout-button:hover {
+        background-color: #fef2f2;
+        color: var(--clinic-danger);
+        border-color: #fecaca;
+    }
+
+
+/* ==============================
+   11. Footer
+   ============================== */
+
+.clinic-footer {
+    background-color: var(--clinic-primary-dark);
+    color: #ccfbf1;
+    padding: 30px 0 18px;
+}
+
+.clinic-footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+}
+
+.clinic-footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 8px;
+}
+
+.clinic-footer-content p {
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+.clinic-footer-links {
+    display: flex;
+    gap: 22px;
+}
+
+    .clinic-footer-links a {
+        color: #ccfbf1;
+        text-decoration: none;
+        font-size: 14px;
+    }
+
+        .clinic-footer-links a:hover {
+            color: white;
+        }
+
+.clinic-footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding-top: 16px;
+    margin-top: 24px;
+    font-size: 12px;
+}
+
+
+/* ==============================
+   12. Mobil Navigasyon
+   ============================== */
+
+@media (max-width: 991.98px) {
+    .clinic-nav-links {
+        margin-top: 20px;
+    }
+
+    .clinic-account-menu {
+        align-items: flex-start;
+        border-top: 1px solid var(--clinic-border);
+        margin-top: 15px;
+        padding-top: 15px;
+    }
+
+    .clinic-nav-links .nav-link {
+        white-space: normal;
+    }
+}
+
+@media (max-width: 576px) {
+    .clinic-brand-text strong {
+        font-size: 17px;
+    }
+
+    .clinic-main {
+        padding-top: 20px;
+    }
+
+    .clinic-footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .clinic-footer-links {
+        flex-wrap: wrap;
+    }
+}
+
+/* Footer düzenlemesi */
+
+.clinic-footer {
+    padding: 16px 0;
+    text-align: center;
+}
+
+.clinic-footer-brand {
+    justify-content: center;
+    font-size: 17px;
+    margin-bottom: 4px;
+}
+
+.clinic-footer-bottom {
+    border: none;
+    margin-top: 0;
+    padding-top: 0;
+    font-size: 12px;
+}
+
+
+/* Çıkış butonu düzenlemesi */
+
+.clinic-logout-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: #fff1f2;
+    color: #be123c;
+    border: 1px solid #fecdd3;
+    border-radius: 8px;
+    padding: 9px 16px;
+    font-weight: 600;
+    font-size: 13px;
+    transition: all 0.2s ease;
+}
+
+    .clinic-logout-button i {
+        font-size: 17px;
+    }
+
+    .clinic-logout-button:hover {
+        background-color: #be123c;
+        border-color: #be123c;
+        color: white;
+    }
+
+.clinic-navbar {
+    padding: 10px 0;
+}
+
+.clinic-brand {
+    gap: 9px;
+}
+
+.clinic-brand-icon {
+    background: transparent;
+    color: var(--clinic-primary);
+    width: auto;
+    height: auto;
+    border-radius: 0;
+    font-size: 29px;
+}
+
+.clinic-brand-text strong {
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+.clinic-brand-text small {
+    display: none;
+}
+
+.clinic-nav-links {
+    gap: 24px;
+}
+
+    .clinic-nav-links .nav-link {
+        padding: 10px 0 !important;
+        border-radius: 0;
+        border-bottom: 2px solid transparent;
+        font-size: 15px;
+        background-color: transparent;
+    }
+
+        .clinic-nav-links .nav-link i {
+            display: none;
+        }
+
+        .clinic-nav-links .nav-link:hover,
+        .clinic-nav-links .nav-link.active {
+            background-color: transparent;
+            color: var(--clinic-primary);
+            border-bottom-color: var(--clinic-primary);
+        }
+
+.clinic-user-avatar,
+.clinic-user-info small {
+    display: none;
+}
+
+.clinic-user-info strong {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.clinic-account-menu {
+    gap: 20px;
+}
+
+.clinic-logout-button {
+    background-color: var(--clinic-primary);
+    border: 1px solid var(--clinic-primary);
+    color: white;
+    border-radius: 5px;
+    padding: 8px 16px;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+    .clinic-logout-button:hover {
+        background-color: var(--clinic-primary-dark);
+        border-color: var(--clinic-primary-dark);
+        color: white;
+    }
+
+    .clinic-logout-button i {
+        display: none;
+    }
+
+/* Navigasyon butonları */
+
+.clinic-nav-links {
+    gap: 12px;
+}
+
+    .clinic-nav-links .nav-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px 16px !important;
+        border: 1px solid var(--clinic-primary);
+        border-radius: 8px;
+        background-color: transparent;
+        color: var(--clinic-primary);
+        font-size: 15px;
+        font-weight: 500;
+        transition: all 0.2s ease;
+    }
+
+        .clinic-nav-links .nav-link:hover,
+        .clinic-nav-links .nav-link.active,
+        .clinic-nav-links .nav-link:active {
+            background-color: var(--clinic-primary);
+            border-color: var(--clinic-primary);
+            color: white;
+        }
+
+
+/* Çıkış Yap butonu */
+
+.clinic-logout-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background-color: transparent;
+    color: var(--clinic-primary);
+    border: 1px solid var(--clinic-primary);
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+    .clinic-logout-button i {
+        display: inline-block;
+        font-size: 16px;
+    }
+
+    .clinic-logout-button:hover,
+    .clinic-logout-button:active {
+        background-color: var(--clinic-primary);
+        border-color: var(--clinic-primary);
+        color: white;
+    }
+
+.clinic-user-profile {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: default;
+}
+
+    .clinic-user-profile > i {
+        font-size: 23px;
+        color: var(--clinic-primary);
+        line-height: 1;
+    }
+
+.clinic-user-info strong {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--clinic-text);
+}
+
+body {
+    background-color: #f3f7f6;
+    color: #1f2a44;
+}
+
+main {
+    background-color: transparent;
+}
+
+.hero-section,
+.home-hero,
+.hero-box {
+    background-color: #e4f0ec;
+    border: 1px solid #d7e6e0;
+    border-radius: 24px;
+}
+
+.card,
+.table,
+.home-service-card,
+.home-info-card {
+    background-color: #ffffff;
+    border: 1px solid #dfe9e5;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+}
+
+:root {
+    --clinic-background: #d5ede7;
+}
+
+body {
+    background-color: var(--clinic-background);
+}
+
+/* Lacivert ve krem renk paleti */
+
+:root {
+    --clinic-primary: #1e3a5f;
+    --clinic-primary-dark: #14213d;
+    --clinic-primary-light: #e8dcc8;
+    --clinic-background: #f5efe6;
+    --clinic-text: #14213d;
+    --clinic-muted: #5c6470;
+    --clinic-border: #d8cebe;
+    --clinic-white: #ffffff;
+    --clinic-accent: #e09f3e;
+}
+
+body {
+    background-color: var(--clinic-background);
+    color: var(--clinic-text);
+}
+
+.clinic-header {
+    background-color: #f5efe6;
+    border-bottom-color: var(--clinic-border);
+}
+
+.clinic-footer {
+    background-color: #14213d;
+    color: #f5efe6;
+}
+
+.clinic-footer-brand {
+    color: #ffffff;
+}
+
+.clinic-footer-bottom {
+    color: #e8dcc8;
+}
+
+.btn-primary {
+    --bs-btn-focus-shadow-rgb: 30, 58, 95;
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+    box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.12);
+}
+
+.table thead th {
+    background-color: #e8dcc8;
+    color: #14213d;
+}
+
+/* Butonlarda altın sarısı alt çizgi */
+
+.btn:not(.btn-link),
+.clinic-nav-links .nav-link,
+.clinic-logout-button {
+    border-bottom: 3px solid var(--clinic-accent) !important;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+/* ==============================
+   Yönetim Tabloları
+   ============================== */
+
+.table {
+    --bs-table-color: var(--clinic-text);
+    --bs-table-bg: #ffffff;
+    --bs-table-striped-bg: #faf7f2;
+    --bs-table-striped-color: var(--clinic-text);
+    --bs-table-hover-bg: #eee5d6;
+    --bs-table-hover-color: var(--clinic-text);
+    --bs-table-border-color: var(--clinic-border);
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--clinic-border);
+    border-radius: 8px;
+    overflow: hidden;
+    vertical-align: middle;
+}
+
+    .table thead th {
+        background-color: var(--clinic-primary);
+        color: white;
+        font-size: 14px;
+        font-weight: 500;
+        padding: 14px 16px;
+        border: none;
+        border-bottom: 3px solid var(--clinic-accent);
+    }
+
+    .table tbody td {
+        padding: 12px 16px;
+        border-left: none;
+        border-right: none;
+        vertical-align: middle;
+    }
+
+    .table tbody tr:nth-child(even) > td {
+        background-color: #faf7f2;
+    }
+
+    .table tbody tr:hover > td {
+        background-color: #eee5d6;
+    }
+
+    .table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .table .btn {
+        font-size: 13px;
+        padding: 6px 12px;
+    }
+
+.table-responsive {
+    border-radius: 8px;
+}
+
+
+/* Geri dön butonları */
+
+.btn-secondary {
+    --bs-btn-color: var(--clinic-primary);
+    --bs-btn-bg: transparent;
+    --bs-btn-border-color: var(--clinic-primary);
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-hover-bg: var(--clinic-primary);
+    --bs-btn-hover-border-color: var(--clinic-primary);
+    --bs-btn-active-color: #ffffff;
+    --bs-btn-active-bg: var(--clinic-primary-dark);
+    --bs-btn-active-border-color: var(--clinic-primary-dark);
+}
+
+
+/* Tablo içindeki işlemler */
+
+.table .btn-warning {
+    --bs-btn-color: var(--clinic-primary);
+    --bs-btn-bg: #ffffff;
+    --bs-btn-border-color: var(--clinic-primary);
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-hover-bg: var(--clinic-primary);
+    --bs-btn-hover-border-color: var(--clinic-primary);
+}
+
+.table .btn-danger {
+    --bs-btn-color: #dc2626;
+    --bs-btn-bg: #ffffff;
+    --bs-btn-border-color: #dc2626;
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-hover-bg: #dc2626;
+    --bs-btn-hover-border-color: #dc2626;
+}
+
+/* Ortak alt sayfa başlıkları */
+
+.page-heading {
+    background-color: var(--clinic-primary);
+    color: white;
+    border-bottom: 3px solid var(--clinic-accent);
+    border-radius: 8px;
+    padding: 12px 20px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 24px;
+}
+
+
+/* Kart içindeki bölüm başlıkları */
+
+.card-header {
+    background-color: var(--clinic-primary-light);
+    color: var(--clinic-text);
+    border-bottom: 2px solid var(--clinic-accent);
+    padding: 12px 20px;
+}
+
+    .card-header h4,
+    .card-header h5,
+    .card-header h6 {
+        color: var(--clinic-text);
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 0;
+    }
+
+.card {
+    box-shadow: none;
+    border: 1px solid var(--clinic-border);
+    border-radius: 8px;
+}
+
+/* Site genelinde ortak yazı tipi */
+
+body,
+button,
+input,
+select,
+textarea {
+    font-family: 'Nunito Sans', sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Nunito Sans', sans-serif;
+}

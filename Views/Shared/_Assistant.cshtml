@@ -5,8 +5,11 @@
             type="button"
             class="assistant-toggle"
             aria-label="Asistanı aç"
-            aria-expanded="false">
-        💬
+            aria-expanded="false"
+            aria-controls="assistantPanel">
+
+        <i data-lucide="message-circle"></i>
+
     </button>
 
     <div id="assistantPanel"
@@ -14,13 +17,24 @@
          hidden>
 
         <div class="assistant-header">
-            <span>Veteriner Asistanı</span>
 
-            <div>
+            <div class="assistant-header-title">
+
+                <i data-lucide="messages-square"></i>
+
+                <span>Veteriner Asistanı</span>
+
+            </div>
+
+            <div class="assistant-header-actions">
+
                 <button id="assistantClear"
                         type="button"
-                        title="Sohbeti temizle">
-                    ↻
+                        title="Sohbeti temizle"
+                        aria-label="Sohbeti temizle">
+
+                    <i data-lucide="rotate-ccw"></i>
+
                 </button>
 
                 <button id="assistantExpand"
@@ -28,15 +42,22 @@
                         title="Pencereyi büyüt"
                         aria-label="Pencereyi büyüt"
                         aria-pressed="false">
-                    ⛶
+
+                    <i data-lucide="maximize-2"></i>
+
                 </button>
 
                 <button id="assistantClose"
                         type="button"
-                        title="Kapat">
-                    ×
+                        title="Kapat"
+                        aria-label="Asistanı kapat">
+
+                    <i data-lucide="x"></i>
+
                 </button>
+
             </div>
+
         </div>
 
         <div id="assistantMessages"
@@ -44,10 +65,7 @@
              role="log"
              aria-live="polite">
 
-            <div class="assistant-message assistant-bot">
-                Merhaba! Aşı takvimi ve randevu
-                işlemlerinizde size yardımcı olabilirim.
-            </div>
+            <div class="assistant-message assistant-bot">Merhaba! Aşı takvimi ve randevu işlemlerinizde size yardımcı olabilirim.</div>
 
         </div>
 
@@ -69,8 +87,12 @@
                    required />
 
             <button id="assistantSend"
-                    type="submit">
-                Gönder
+                    type="submit"
+                    title="Gönder"
+                    aria-label="Mesaj gönder">
+
+                <i data-lucide="send"></i>
+
             </button>
 
         </form>
