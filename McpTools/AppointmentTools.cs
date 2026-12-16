@@ -21,7 +21,10 @@ namespace VeterinaryClinic.McpTools
             int hizmetId,
 
             [Description("Randevu tarihi. YYYY-MM-DD formatında girilmelidir.")]
-            string tarih)
+            string tarih,
+
+            [Description("Biliniyorsa evcil hayvanın adı. Belirtilmezse yalnızca hekim uygunluğu listelenir.")]
+            string? hayvanAdi = null)
         {
             if (user.Identity?.IsAuthenticated != true ||
                 !user.IsInRole("Member"))
@@ -66,8 +69,25 @@ namespace VeterinaryClinic.McpTools
                 };
             }
 
+            int? petId = null;
+            if (hayvanAdi != null)
+            {
+                var userId = user.FindFirstValue(ClaimTypes.NameIdentifier);
+                if (string.IsNullOrWhiteSpace(userId))
+                {
+                    return new { success = false, message = "Kullanıcı bilgisi bulunamadı." };
+                }
+
+                var match = await appointmentService.FindUserPetAsync(userId, hayvanAdi);
+                if (match.Pet == null)
+                {
+                    return new { success = false, message = match.Error };
+                }
+                petId = match.Pet.Id;
+            }
+
             var slots = await appointmentService
-                .GetAvailableSlotsAsync(hizmetId, date);
+                .GetAvailableSlotsAsync(hizmetId, date, petId);
 
             return new
             {
@@ -165,35 +185,12 @@ namespace VeterinaryClinic.McpTools
             }
 
             // Kullanıcının kendi hayvanlarını getir
-            var pets = await appointmentService
-                .GetUserPetsAsync(userId);
-
-            var matchingPets = pets
-                .Where(p => string.Equals(
-                    p.Name,
-                    hayvanAdi.Trim(),
-                    StringComparison.CurrentCultureIgnoreCase))
-                .ToList();
-
-            if (matchingPets.Count == 0)
+            var match = await appointmentService.FindUserPetAsync(userId, hayvanAdi);
+            var pet = match.Pet;
+            if (pet == null)
             {
-                return new
-                {
-                    success = false,
-                    message = "Size ait bu isimde bir evcil hayvan bulunamadı."
-                };
+                return new { success = false, message = match.Error };
             }
-
-            if (matchingPets.Count > 1)
-            {
-                return new
-                {
-                    success = false,
-                    message = "Aynı isimde birden fazla evcil hayvanınız bulunmaktadır."
-                };
-            }
-
-            var pet = matchingPets[0];
 
             var appointmentDate = date.ToDateTime(time);
 

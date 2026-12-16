@@ -34,6 +34,19 @@ namespace VeterinaryClinic.Services
                 .ToListAsync();
         }
 
+        public async Task<(Pet? Pet, string? Error)> FindUserPetAsync(string userId, string name)
+        {
+            var pets = await GetUserPetsAsync(userId);
+            var matches = pets.Where(p => string.Equals(
+                p.Name, name.Trim(), StringComparison.CurrentCultureIgnoreCase)).ToList();
+            return matches.Count switch
+            {
+                0 => (null, "Size ait bu isimde bir evcil hayvan bulunamadı."),
+                1 => (matches[0], null),
+                _ => (null, "Aynı isimde birden fazla evcil hayvanınız bulunmaktadır.")
+            };
+        }
+
         public async Task<List<Service>> GetServicesAsync()
         {
             return await _context.Services
@@ -76,6 +89,14 @@ namespace VeterinaryClinic.Services
                 return "Seçilen hizmet bulunamadı.";
             }
 
+            return await ValidateScheduleAsync(petId, serviceId, veterinarianId,
+                appointmentDate, service.DurationInMinutes, excludedAppointmentId);
+        }
+
+        private async Task<string?> ValidateScheduleAsync(
+            int petId, int serviceId, int veterinarianId, DateTime appointmentDate,
+            int duration, int? excludedAppointmentId)
+        {
             // Veteriner kontrolü
             var veterinarian = await _context.Veterinarians
                 .Include(v => v.VeterinarianServices)
@@ -94,14 +115,18 @@ namespace VeterinaryClinic.Services
             }
 
             // Geçmiş tarih ve saat kontrolü
+            if (appointmentDate.Ticks % TimeSpan.TicksPerMinute != 0)
+            {
+                return "Randevu saatini saat ve dakika olarak giriniz.";
+            }
+
             if (appointmentDate <= DateTime.Now)
             {
                 return "Geçmiş bir tarih veya saate randevu alınamaz.";
             }
 
             // Randevunun başlangıç ve bitiş zamanı
-            var appointmentEnd = appointmentDate
-                .AddMinutes(service.DurationInMinutes);
+            var appointmentEnd = appointmentDate.AddMinutes(duration);
 
             var day = appointmentDate.DayOfWeek;
 
@@ -124,8 +149,7 @@ namespace VeterinaryClinic.Services
                 return "Klinik seçilen gün kapalıdır.";
             }
 
-            if (startTime < workingHour.OpeningTime ||
-                endTime > workingHour.ClosingTime)
+            if (!FitsHours(workingHour, appointmentDate, duration))
             {
                 return "Randevu klinik çalışma saatleri dışında kalmaktadır.";
             }
@@ -142,13 +166,9 @@ namespace VeterinaryClinic.Services
             }
 
             // Randevu çakışması kontrolü
-            var hasConflict = await _context.Appointments.AnyAsync(a =>
-                (a.VeterinarianId == veterinarianId || a.PetId == petId) &&
-                (a.Status == AppointmentStatus.Pending ||
-                 a.Status == AppointmentStatus.Approved) &&
-                a.Id != excludedAppointmentId &&
-                a.AppointmentDate < appointmentEnd &&
-                a.AppointmentDate.AddMinutes(a.DurationInMinutes) > appointmentDate);
+            var hasConflict = await ConflictingAppointments(
+                _context.Appointments, veterinarianId, petId, appointmentDate,
+                appointmentEnd, excludedAppointmentId).AnyAsync();
 
             if (hasConflict)
             {
@@ -309,6 +329,74 @@ namespace VeterinaryClinic.Services
             return null;
         }
 
+        private static IQueryable<Appointment> ActiveAppointments(
+            IQueryable<Appointment> source, DateTime after)
+        {
+            return source.Where(a =>
+                (a.Status == AppointmentStatus.Pending || a.Status == AppointmentStatus.Approved) &&
+                a.AppointmentDate.AddMinutes(a.DurationInMinutes) > after);
+        }
+
+        private static IQueryable<Appointment> ConflictingAppointments(
+            IQueryable<Appointment> source, int veterinarianId, int? petId,
+            DateTime start, DateTime end, int? excludedId = null)
+        {
+            return ActiveAppointments(source, start).Where(a =>
+                (a.VeterinarianId == veterinarianId || a.PetId == petId) &&
+                a.Id != excludedId && a.AppointmentDate < end);
+        }
+
+        private static bool FitsHours(ClinicWorkingHour hours, DateTime start, int duration)
+        {
+            var end = start.AddMinutes(duration);
+            return !hours.IsClosed && start.Date == end.Date &&
+                TimeOnly.FromDateTime(start) >= hours.OpeningTime &&
+                TimeOnly.FromDateTime(end) <= hours.ClosingTime;
+        }
+
+        public async Task<string?> CheckClinicHoursAsync(
+            int clinicId, IEnumerable<ClinicWorkingHour> changes)
+        {
+            var days = changes.ToDictionary(h => h.DayOfWeek);
+            if (days.Count == 0) return null;
+
+            var appointments = await ActiveAppointments(_context.Appointments.AsNoTracking(), DateTime.Now)
+                .Where(a => a.Veterinarian.ClinicId == clinicId)
+                .OrderBy(a => a.AppointmentDate)
+                .Select(a => new { a.AppointmentDate, a.DurationInMinutes })
+                .ToListAsync();
+
+            foreach (var a in appointments)
+            {
+                if (days.TryGetValue(a.AppointmentDate.DayOfWeek, out var hours) &&
+                    !FitsHours(hours, a.AppointmentDate, a.DurationInMinutes))
+                {
+                    return $"{a.AppointmentDate:dd.MM.yyyy HH:mm} tarihli randevu yeni çalışma saatlerinin dışında kalıyor. Değişiklik kaydedilmedi.";
+                }
+            }
+            return null;
+        }
+
+        public async Task<string?> CheckVeterinarianChangeAsync(
+            int veterinarianId, bool deactivating, int[] removedServiceIds)
+        {
+            if (!deactivating && removedServiceIds.Length == 0) return null;
+
+            var appointments = ActiveAppointments(_context.Appointments.AsNoTracking(), DateTime.Now).Where(a => a.VeterinarianId == veterinarianId);
+            if (!deactivating)
+            {
+                appointments = appointments.Where(a => removedServiceIds.Contains(a.ServiceId));
+            }
+
+            var conflict = await appointments.OrderBy(a => a.AppointmentDate)
+                .Select(a => (DateTime?)a.AppointmentDate).FirstOrDefaultAsync();
+            if (conflict == null) return null;
+
+            return deactivating
+                ? $"{conflict:dd.MM.yyyy HH:mm} tarihli randevu nedeniyle veteriner pasif duruma getirilemez."
+                : $"{conflict:dd.MM.yyyy HH:mm} tarihli randevuda kullanılan hizmet kaldırılamaz.";
+        }
+
         public async Task<List<Appointment>> GetAllAppointmentsAsync()
         {
             return await _context.Appointments
@@ -372,6 +460,17 @@ namespace VeterinaryClinic.Services
                 !appointment.Veterinarian.IsActive)
             {
                 return "Pasif veterinerler randevu onaylayamaz.";
+            }
+
+            if (newStatus == AppointmentStatus.Approved)
+            {
+                var error = await ValidateScheduleAsync(
+                    appointment.PetId, appointment.ServiceId, appointment.VeterinarianId,
+                    appointment.AppointmentDate, appointment.DurationInMinutes, appointment.Id);
+                if (error != null)
+                {
+                    return error;
+                }
             }
 
             appointment.Status = newStatus;
@@ -468,7 +567,7 @@ namespace VeterinaryClinic.Services
         }
 
         public async Task<List<AvailableSlotDto>> GetAvailableSlotsAsync(
-            int serviceId, DateOnly date)
+            int serviceId, DateOnly date, int? petId = null)
         {
             var result = new List<AvailableSlotDto>();
 
@@ -522,14 +621,9 @@ namespace VeterinaryClinic.Services
                 var start = date.ToDateTime(startTime);
                 var end = date.ToDateTime(endTime);
 
-                // Veterinerin mevcut randevularını getir
-                var appointments = await _context.Appointments
-                    .Where(a =>
-                        a.VeterinarianId == veterinarian.Id &&
-                        a.AppointmentDate >= dayStart &&
-                        a.AppointmentDate < dayEnd &&
-                        (a.Status == AppointmentStatus.Pending ||
-                         a.Status == AppointmentStatus.Approved))
+                var appointments = await ConflictingAppointments(
+                        _context.Appointments, veterinarian.Id, petId, dayStart, dayEnd)
+                    .Select(a => new { a.AppointmentDate, a.DurationInMinutes })
                     .ToListAsync();
 
                 // 15 dakikalık aralıklarla uygun saatleri kontrol et

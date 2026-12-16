@@ -346,23 +346,12 @@ namespace VeterinaryClinic.Controllers
             }
 
             // Evcil hayvanın kullanıcıya ait olduğunu doğrula.
-            var pets = await _appointmentService
-                .GetUserPetsAsync(userId);
-
-            var matchingPets = pets.Where(p =>
-                string.Equals(
-                    p.Name,
-                    petName.Trim(),
-                    StringComparison.CurrentCultureIgnoreCase))
-                .ToList();
-
-            if (matchingPets.Count != 1)
+            var match = await _appointmentService.FindUserPetAsync(userId, petName);
+            var pet = match.Pet;
+            if (pet == null)
             {
-                return "Evcil hayvan bilgisi doğrulanamadı. " +
-                    "Lütfen hayvanınızın adını kontrol ediniz.";
+                return match.Error!;
             }
-
-            var pet = matchingPets[0];
 
             // Hizmet bilgilerini doğrula.
             var services = await _appointmentService
@@ -376,20 +365,20 @@ namespace VeterinaryClinic.Controllers
                 return "Belirtilen hizmet bulunamadı.";
             }
 
-            // Seçilen saatin hâlâ müsait olduğunu doğrula.
-            var slots = await _appointmentService
-                .GetAvailableSlotsAsync(
-                    serviceId, appointmentDate);
-
-            var selectedSlot = slots.FirstOrDefault(s =>
-                s.VeterinarianId == veterinarianId &&
-                s.StartTime ==
-                    appointmentDate.ToDateTime(appointmentTime));
-
-            if (selectedSlot == null)
+            // Öneri listesinin dışında seçilen dakikaları da MVC ile aynı kurallarla doğrula.
+            var error = await _appointmentService.ValidateAppointmentAsync(
+                userId, pet.Id, serviceId, veterinarianId,
+                appointmentDate.ToDateTime(appointmentTime));
+            if (error != null)
             {
-                return "Seçtiğiniz randevu saati müsait değil. " +
-                    "Lütfen başka bir saat seçiniz.";
+                return error;
+            }
+
+            var veterinarians = await _appointmentService.GetAvailableVeterinariansAsync(serviceId);
+            var veterinarian = veterinarians.FirstOrDefault(v => v.Id == veterinarianId);
+            if (veterinarian == null)
+            {
+                return "Seçilen veteriner bu hizmet için uygun değil.";
             }
 
             // Randevuyu kullanıcı onayına kadar sakla.
@@ -407,7 +396,7 @@ namespace VeterinaryClinic.Controllers
 
         Evcil hayvan: {pet.Name}
         Hizmet: {service.Name}
-        Veteriner: {selectedSlot.VeterinarianName}
+        Veteriner: {veterinarian.FirstName} {veterinarian.LastName}
         Tarih: {appointmentDate:dd.MM.yyyy}
         Saat: {time}
         Süre: {service.DurationInMinutes} dakika

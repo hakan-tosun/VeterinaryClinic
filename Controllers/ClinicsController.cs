@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using VeterinaryClinic.Data;
+using VeterinaryClinic.Services;
 using VeterinaryClinic.Models;
 
 namespace VeterinaryClinic.Controllers
@@ -10,10 +11,12 @@ namespace VeterinaryClinic.Controllers
     public class ClinicsController : Controller
     {
         private readonly ApplicationDbContext _context;
+        private readonly AppointmentService _appointments;
 
-        public ClinicsController(ApplicationDbContext context)
+        public ClinicsController(AppointmentService appointments, ApplicationDbContext context)
         {
             _context = context;
+            _appointments = appointments;
         }
 
         public async Task<IActionResult> Index()
@@ -80,6 +83,9 @@ namespace VeterinaryClinic.Controllers
         public async Task<IActionResult> WorkingHours(
             List<ClinicWorkingHour> hours)
         {
+            await using var transaction = await _context.Database
+                .BeginTransactionAsync(System.Data.IsolationLevel.Serializable);
+
             var existingHours = await _context.ClinicWorkingHours
                 .OrderBy(h => ((int)h.DayOfWeek + 6) % 7)
                 .ToListAsync();
@@ -111,6 +117,19 @@ namespace VeterinaryClinic.Controllers
                 }
             }
 
+            if (ModelState.IsValid)
+            {
+                var changed = hours.Where((h, i) =>
+                    h.IsClosed != existingHours[i].IsClosed ||
+                    h.OpeningTime != existingHours[i].OpeningTime ||
+                    h.ClosingTime != existingHours[i].ClosingTime);
+                var error = await _appointments.CheckClinicHoursAsync(existingHours[0].ClinicId, changed);
+                if (error != null)
+                {
+                    ModelState.AddModelError(string.Empty, error);
+                }
+            }
+
             if (!ModelState.IsValid)
             {
                 return View(hours);
@@ -124,6 +143,7 @@ namespace VeterinaryClinic.Controllers
             }
 
             await _context.SaveChangesAsync();
+            await transaction.CommitAsync();
 
             return RedirectToAction(nameof(Index));
         }
