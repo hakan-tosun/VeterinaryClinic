@@ -891,3 +891,10 @@ textarea {
 h1, h2, h3, h4, h5, h6 {
     font-family: 'Nunito Sans', sans-serif;
 }
+
+.clinic-user-profile svg {
+    width: 28px;
+    height: 28px;
+    color: #1e3a5f;
+    flex-shrink: 0;
+}
