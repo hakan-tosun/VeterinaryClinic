@@ -120,6 +120,10 @@ namespace VeterinaryClinic.Services
                     hizmet ve tarih bilgilerini belirle.
 
                     Uygun saatleri öğrenmek için uygun_saatler aracını kullan.
+                    Hayvanın adı biliniyorsa hayvanAdi parametresine mutlaka ekle.
+                    Bilinmiyorsa yalnızca hekim uygunluğu gösterildiğini belirt.
+                    Listelenen saatler öneridir. Kullanıcının belirttiği farklı
+                    bir dakikayı da randevu_olustur ile doğrulatabilirsin.
 
                     Veteriner ve saat seçilmeden randevu hazırlama.
                     Veteriner ID'sini uydurma.

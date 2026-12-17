@@ -16,6 +16,17 @@ namespace VeterinaryClinic.Controllers
             _context = context;
         }
 
+        private void ValidatePrice()
+        {
+            // tr-TR bağlayıcısı noktayı binlik ayırıcı saymadan önceki ham girdiyi denetle.
+            if (ModelState.TryGetValue(nameof(Service.Price), out var entry) &&
+                entry.AttemptedValue is string value &&
+                !System.Text.RegularExpressions.Regex.IsMatch(value, Service.PricePattern))
+            {
+                ModelState.AddModelError(nameof(Service.Price), Service.PriceError);
+            }
+        }
+
         public async Task<IActionResult> Index()
         {
             var services = await _context.Services
@@ -36,6 +47,7 @@ namespace VeterinaryClinic.Controllers
         public async Task<IActionResult> Create(
             [Bind("Name,Description,DurationInMinutes,Price")] Service service)
         {
+            ValidatePrice();
             if (ModelState.IsValid)
             {
                 _context.Services.Add(service);
@@ -77,6 +89,7 @@ namespace VeterinaryClinic.Controllers
                 return NotFound();
             }
 
+            ValidatePrice();
             if (ModelState.IsValid)
             {
                 existingService.Name = service.Name;

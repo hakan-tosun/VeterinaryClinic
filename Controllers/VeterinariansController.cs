@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using VeterinaryClinic.Data;
+using VeterinaryClinic.Services;
 using VeterinaryClinic.Models;
 using VeterinaryClinic.ViewModels;
 
@@ -12,13 +13,15 @@ namespace VeterinaryClinic.Controllers
     public class VeterinariansController : Controller
     {
         private readonly ApplicationDbContext _context;
+        private readonly AppointmentService _appointments;
         private readonly UserManager<ApplicationUser> _userManager;
 
         public VeterinariansController(
-            ApplicationDbContext context,
+            AppointmentService appointments, ApplicationDbContext context,
             UserManager<ApplicationUser> userManager)
         {
             _context = context;
+            _appointments = appointments;
             _userManager = userManager;
         }
 
@@ -260,6 +263,9 @@ namespace VeterinaryClinic.Controllers
                 return BadRequest();
             }
 
+            await using var transaction = await _context.Database
+                .BeginTransactionAsync(System.Data.IsolationLevel.Serializable);
+
             var veterinarian = await _context.Veterinarians
                 .Include(v => v.User)
                 .Include(v => v.VeterinarianSpecialties)
@@ -340,6 +346,18 @@ namespace VeterinaryClinic.Controllers
                 });
             }
 
+            if (ModelState.IsValid)
+            {
+                var removedIds = veterinarian.VeterinarianServices
+                    .Select(vs => vs.ServiceId).Except(selectedServiceIds).ToArray();
+                var error = await _appointments.CheckVeterinarianChangeAsync(
+                    id, veterinarian.IsActive && !model.IsActive, removedIds);
+                if (error != null)
+                {
+                    ModelState.AddModelError(string.Empty, error);
+                }
+            }
+
             if (!ModelState.IsValid)
             {
                 return View(model);
@@ -399,6 +417,7 @@ namespace VeterinaryClinic.Controllers
             }
 
             await _context.SaveChangesAsync();
+            await transaction.CommitAsync();
 
             return RedirectToAction(nameof(Index));
         }
